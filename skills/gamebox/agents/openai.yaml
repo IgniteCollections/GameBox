@@ -1,4 +1,4 @@
 interface:
   display_name: "GameBox"
-  short_description: "Build pixel characters and test combat across cameras"
-  default_prompt: "Use $gamebox to design and verify a playable arena with distinct side-view and top-down combat."
+  short_description: "Take a model from concept to a tested engine import"
+  default_prompt: "Use $gamebox to turn this concept into a rigged character, export a GLB and verify the animation clips in the target engine."

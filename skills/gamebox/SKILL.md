@@ -1,11 +1,17 @@
 ---
 name: gamebox
-description: "Use GameBox for pixel characters, layered voxel rigs, HD-2D staging, game UI and VFX sourcing, or multi-view arena combat. 适用于单图角色、像素叠层、骨骼动画、游戏界面与粒子选型、横版和俯视割草游戏。"
+description: "Use GameBox to turn character concepts and reference images into game-ready models. Plan views, build layered voxels, rig, animate, export sprites or GLB, and verify asset handoff in an engine. 适用于角色设计、多视图拆件、像素叠层建模、绑定、动画与引擎验收。"
 ---
 
 # GameBox
 
 Answer in the user's language. Keep their engine, art direction, platform and requested scope. For selection requests give concrete options. For production deliver and test the requested result.
+
+## Define the asset
+
+Start from the intended camera, silhouette, scale, facing, required clips, attachments, target engine and known runtime budget. Use the user's constraints. Mark missing dimensions or budgets as assumptions or pending checks. For a text brief, establish a silhouette and color design before modeling. For a reference, separate observed details from inferred depth and hidden surfaces.
+
+Keep the work focused on the model and its editable sources. Use a minimal viewer or import scene for validation. Only add gameplay when requested.
 
 ## Find a recipe
 
@@ -13,13 +19,13 @@ Paths below start at the GameBox repository root. Use an existing checkout when 
 
 | Request | Recipe |
 | --- | --- |
-| Menus, icons, nine-slice panels | docs/2d-ui.md |
+| Model brief and handoff | docs/model-handoff.md |
 | Sprite sheets, cutouts, rigging | docs/2d-characters.md |
 | Combat effects and timing | docs/2d-particles.md |
 | 3D models, rigs or effects | docs/3d.md |
 | Character from one image | examples/character-pipeline/README.md and examples/character-pipeline/three-forms.md |
 | Wing and membrane motion | examples/winged-flight/README.md |
-| Side view, HD-2D, overhead or 3D survivor games | docs/arena/README.md |
+| Readability across side, HD-2D, overhead and 3D cameras | docs/arena/README.md |
 | Existing import and playback tests | checks/README.md |
 
 ## Choose and adapt assets
@@ -41,13 +47,9 @@ For user art replace the input, preset and destination. Inspect front.png and ed
 
 Unless the user narrows the output, compare sprites/index.json and the three atlas scales, hd/ action GIFs, stack/turn.gif, views.png and character.glb. The turntable displays static slices. The GLB carries animation. Inspect contacts, clipping, silhouette and loop seams. Mark inferred anatomy and missing views.
 
-## Make camera changes playable
+## Validate and hand off
 
-Determine whether world positions must stay fixed or combat rules should change. Preserve health, XP, kills, time and cooldowns across switches.
-
-- Side lane. Constrain input, dash, spawns, collision and knockback to the same line. Convert ground warnings to readable intervals.
-- HD-2D. Anchor upright sprites at the feet in perspective geometry. Walk past rails and lamps to check parallax and occlusion.
-- Top-down. Use an orthographic map. Bake tilted overhead sprites when vertical views hide identifying features. Sample animation times separately from facing directions. Use one aim vector for pose, slash and hit test.
-- 3D. Use animated meshes with independent skeletons. Check rear and side views in crowds.
-
-When entering a lane, keep enemy identity and space enemies on each side. Explain any repositioning. Test a diagonal dash, a target above the player, switching during a warning, pause and restart. Show actual runtime images when possible. Report checks run and gaps. GameBox includes the arena case study and screenshots. A playable game requires implementing the loop in the target project.
+- Load the actual export in a clean target scene. Check measured height, axes, foot origin, materials, transparency, skeleton and clip names. Normalization uses the longest image edge, which may be a weapon or wingspan.
+- Scrub joint extremes, planted feet, loops, attachments and root motion. Check silhouettes at the intended screen size. Tilt overhead sprite captures if vertical views hide unique features.
+- Record engine version and actual results. Separate format validation, viewer playback, target-engine import and device performance. Leave missing tests explicit.
+- Deliver editable source inputs, build instructions, runtime files, clip and scale notes, previews, rights and remaining work. Use the handoff checklist in docs/model-handoff.md.

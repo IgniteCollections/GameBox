@@ -1,43 +1,22 @@
 # GameBox
 
-**English** · [简体中文](README.zh-CN.md)　|　[AI Skill](skills/gamebox/SKILL.md) · [Character pipeline](examples/character-pipeline/README.md) · [Arena case study](docs/arena/README.md)
+**English** · [简体中文](README.zh-CN.md)　|　[Character pipeline](examples/character-pipeline/README.md) · [Asset handoff](docs/model-handoff.md) · [AI Skill](skills/gamebox/SKILL.md)
 
-**GameBox is a game development toolkit for artists, programmers and AI agents.** Start with one character image, export animated pixel sprites and a rigged voxel model, then check how the same character reads in different combat views.
+**GameBox takes a character from a design brief or reference image to a model you can import, animate and test in a game engine.** The current tools focus on pixel art, layered voxel models and rigged GLB exports. The guides cover the decisions that still need an artist’s eye.
 
-![Arena screenshots, clockwise from top left: side-scrolling lane, HD-2D, 3D and top-down sprites](docs/arena/views.png)
+![Ink swordsman from the front, sides, back and above, with an exploded layer view](examples/character-pipeline/swordsman-views.png)
 
-**One encounter, four views.** The [arena write-up](docs/arena/README.md) shows how a side lane changes movement, how foreground objects create depth in HD-2D, and how to bake overhead frames that preserve a robot’s face. The repository includes the design notes and screenshots. The playable arena build is separate.
+[The ink swordsman](examples/character-pipeline/three-forms.md) is a hand-refined example. Compare the sword grip, hair and robe from different angles. The final panel separates the horizontal slices. The command below builds a simpler robot to demonstrate the repeatable steps.
 
-## Choose a starting point
+## From design to delivery
 
-| I want to | Start here |
-| --- | --- |
-| Turn an image into a character | [CLI, presets and rig settings](examples/character-pipeline/README.md) · [Ink swordsman workflow](examples/character-pipeline/three-forms.md) |
-| Find a ready-made asset | [2D UI](docs/2d-ui.md) · [Sprites and rigs](docs/2d-characters.md) · [PixelFx](docs/2d-particles.md) · [3D](docs/3d.md) |
-| Match a flight reference | [Wing joints, timing and membrane motion](examples/winged-flight/README.md) |
-| Check what actually ran | [Godot and Ren’Py import tests](checks/README.md) · [2D index](docs/2d.md) |
-| Improve game feel and performance | [Input buffering, fixed steps and pooling](#gameplay-patterns) |
-
-Both READMEs cover setup and usage. The detailed case studies and asset guides are primarily in Chinese.
-
-## Give an AI agent the workflow
-
-**With a skills directory**, copy the entire [skills/gamebox](skills/gamebox) folder into it. Keep the path ending in `gamebox/SKILL.md`. For example, from a clone on PowerShell, use the following command for a new Codex installation.
-
-```powershell
-$root = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$skills = Join-Path $root 'skills'
-New-Item -ItemType Directory -Force -Path $skills | Out-Null
-$dest = Join-Path $skills 'gamebox'
-if (Test-Path $dest) { throw 'gamebox already exists' }
-Copy-Item -LiteralPath ./skills/gamebox -Destination $dest -Recurse
-```
-
-Try this prompt in a new session.
-
-> $gamebox Build a side-view and a top-down encounter with the same hero. Keep health and cooldowns across switches. Test attacking an enemy directly above the hero.
-
-**For other assistants**, share the [raw skill file](https://raw.githubusercontent.com/IgniteCollections/GameBox/main/skills/gamebox/SKILL.md) or attach it to the conversation. Ask the assistant to follow the relevant recipe. The skill supplies instructions. Running the exporters also requires the checkout and tools below.
+| Stage | What to produce | Guide |
+| --- | --- | --- |
+| 1. Define the design | Intended camera, on-screen size, silhouette, material colors and required poses | [Design brief](docs/model-handoff.md) |
+| 2. Resolve the shape | Aligned front, side and rear references. Mark inferred details and hidden surfaces | [Views and part masks](examples/character-pipeline/README.md) |
+| 3. Build the model | Part volumes, horizontal slices, palette and visible mesh surfaces | [Layered modeling](examples/character-pipeline/three-forms.md) |
+| 4. Rig and animate | Joint hierarchy, pivots, weights, attachment points and action clips | [Wing motion study](examples/winged-flight/README.md) |
+| 5. Export and verify | Editable inputs, animated GLB, sprite atlases and an engine check at the intended scale | [Handoff checklist](docs/model-handoff.md) |
 
 ## Run the character sample
 
@@ -64,15 +43,31 @@ Open the following files under `local/guard/`.
 
 For your own art, replace the image, choose `biped`, `quadruped`, `winged` or `custom`, and initialize a new directory. Check `front.png` and adjust `character.json` before rerunning `all`. A single image leaves depth, hidden anatomy and back colors uncertain. Model-only export uses `node cli.mjs build local/guard` and skips Godot.
 
-## Gameplay patterns
+## Give an AI agent the workflow
 
-| Symptom | Change | Test |
-| --- | --- | --- |
-| A jump pressed just before landing disappears | Buffer a press for 100 ms. Consume it once when grounded. Ignore key repeats. | Press 50 ms and 150 ms before landing. Only the first should jump. |
-| Movement changes with frame rate | Use the engine's physics callback or accumulate time in 1/60 s steps. | At 6 m/s, 60 simulation steps should travel 6 m at 30, 60 and 120 render FPS. |
-| Frequent projectile creation causes spikes | Profile first. Reuse inactive instances and reset timers, collisions and previous hits. | Reuse a projectile against the same target and recycle it twice. The pool should gain one entry. |
+**With a skills directory**, copy the entire [skills/gamebox](skills/gamebox) folder into it. Keep the path ending in `gamebox/SKILL.md`. For example, from a clone on PowerShell, use the following command for a new Codex installation.
 
-[See the full pseudocode in Chinese](README.zh-CN.md#按问题查找). A cap on catch-up steps limits work during a stall but can discard elapsed time. Account for that trade-off in synchronized simulations.
+```powershell
+$root = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
+$skills = Join-Path $root 'skills'
+New-Item -ItemType Directory -Force -Path $skills | Out-Null
+$dest = Join-Path $skills 'gamebox'
+if (Test-Path $dest) { throw 'gamebox already exists' }
+Copy-Item -LiteralPath ./skills/gamebox -Destination $dest -Recurse
+```
+
+Try this prompt in a new session.
+
+> $gamebox Turn this concept into a rigged voxel character for Godot. Check the side and back views, animate idle and walk, then deliver the editable inputs, GLB and playback evidence. Flag assumptions about hidden geometry.
+
+**For other assistants**, share the [raw skill file](https://raw.githubusercontent.com/IgniteCollections/GameBox/main/skills/gamebox/SKILL.md) or attach it to the conversation. Ask the assistant to follow the relevant recipe. The skill supplies instructions. Running the exporters also requires the checkout and tools listed above.
+
+## Supporting references
+
+- [Character assets](docs/2d-characters.md) · [3D tools](docs/3d.md) · [HD-2D and overhead readability](docs/arena/README.md)
+- [2D resources](docs/2d.md) · [Interface kits](docs/2d-ui.md) · [Effects](docs/2d-particles.md) · [Integration checks](checks/README.md) · [Gameplay appendix](docs/gameplay.md)
+
+Both READMEs cover setup and usage. Detailed production notes are primarily in Chinese.
 
 ## Contributing and rights
 
