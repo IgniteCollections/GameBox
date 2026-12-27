@@ -22,6 +22,10 @@
 
 **[Integration diagrams, upstream links and tested versions](docs/toolchain.md)** · [中文工具链说明](docs/toolchain.zh-CN.md)
 
+**[Build an animated sprite stack](skills/gamebox-voxel/USAGE.md#sprite-stacking)** · Rebuild the swordsman or supply your own design via CLI or MCP. Inspect individual PNG slices, animated parts and the original mesh in Godot.
+
+![Assembled swordsman, separated layers and side view](skills/gamebox-voxel/assets/stack-preview.png)
+
 | Workflow | What each project contributes |
 | --- | --- |
 | [Pixel design](examples/character-pipeline/three-forms.md#从设计稿到像素关键帧) | The swordsman study used ImageGen for poses and Node.js with @napi-rs/canvas for background removal, foot alignment and separate palettes at 32, 64 and 128 px. |

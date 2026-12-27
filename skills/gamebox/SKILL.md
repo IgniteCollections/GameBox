@@ -20,6 +20,7 @@ Paths below start at the GameBox repository root. Use an existing checkout when 
 | Request | Recipe |
 | --- | --- |
 | Model brief and handoff | docs/model-handoff.md |
+| Sprite stacking, individual PNG layers, Godot slice viewer, Qingping swordsman, profile/tube designs or local voxel MCP | skills/gamebox-voxel/SKILL.md |
 | Open-source dependencies, file flow, optional rigging and validation | docs/toolchain.md or docs/toolchain.zh-CN.md |
 | Sprite sheets, cutouts, rigging | docs/2d-characters.md |
 | Pixel design, pose sheets, per-tier palettes and timed FX | examples/character-pipeline/three-forms.md and examples/character-pipeline/effects.example.json |

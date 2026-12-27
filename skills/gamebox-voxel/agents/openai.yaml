@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameBox · 体素建模"
+  short_description: "Build layered voxel meshes, textures and rigid animation clips"
+  default_prompt: "Use $gamebox-voxel to build an editable voxel model and validate the animated GLB."

@@ -2,6 +2,10 @@
 
 [Home](../README.md) · [简体中文](toolchain.zh-CN.md) · [Asset handoff](model-handoff.md)
 
+For the original Qingping swordsman, use the [GameBox voxel Skill and MCP](../skills/gamebox-voxel/SKILL.md). Node.js samples profiles and tubes, pngjs stores layers and colors, glTF Transform writes the animated GLB and gltf-validator checks it. The Blockbench export is a static part editor. Godot adds the ink outlines and sword trail to the Jade preset. Custom designs supply their own hierarchy and clips.
+
+[Sprite stacking](../skills/gamebox-voxel/USAGE.md#sprite-stacking) uses the same voxel data. Godot samples the color atlas and lossless part IDs, then attaches horizontal sprites to animated GLB nodes. Keep the complete stack project for this effect. The GLB alone displays the surface mesh.
+
 Start with the general pipeline for a new character. **GameBox defines part masks, depth profiles, joints, weights and motion timing.** Six upstream projects handle execution, image I/O, serialization, validation and playback. PNG, JSON and GLB files connect the stages.
 
 ## Pixel design and effects in the swordsman study

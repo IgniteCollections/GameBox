@@ -2,6 +2,10 @@
 
 [中文首页](../README.zh-CN.md) · [English](toolchain.md) · [模型交付清单](model-handoff.md)
 
+复现最早的青萍剑仙可用 [GameBox 体素 Skill 和 MCP](../skills/gamebox-voxel/SKILL.md)。Node.js 采样截面与变径曲线，pngjs 保存分层图和贴图，glTF Transform 写入带动作的 GLB，gltf-validator 检查格式。Blockbench 工程用于静态拆件编辑。剑仙预设由 Godot 追加水墨描边和剑光。自定义模型可独立指定层级和动作。
+
+[逐层像素堆叠](../skills/gamebox-voxel/USAGE.md#sprite-stacking)复用同一份体素数据。Godot 读取颜色图集和无损部件编号，将水平切片挂到 GLB 动画节点。交付叠层效果要保留完整 stack 工程，单独打开 GLB 只显示表面网格。
+
 **做新角色，从通用流程开始。** 六个开源项目分别承担脚本运行、图像处理、模型写入、文件校验和引擎预览。GameBox 负责决定像素属于哪个部件、每层有多厚、关节如何连接、动作如何采样。工具之间传递 PNG、JSON 和 GLB，换角色主要改输入和配置。
 
 ## 剑仙案例的像素设计与粒子特效

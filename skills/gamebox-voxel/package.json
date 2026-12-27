@@ -1,0 +1,20 @@
+{
+  "name": "gamebox-voxel",
+  "version": "1.0.0",
+  "description": "Build layered voxel models and rigid GLB animations from GameBox recipes via CLI or MCP.",
+  "engines": {"node": ">=22.0.0"},
+  "scripts": {
+    "test": "node --test scripts/test.mjs",
+    "mcp": "node scripts/mcp.mjs",
+    "build": "node scripts/cli.mjs"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "pngjs": "7.0.0",
+    "zod": "3.25.76"
+  }
+}

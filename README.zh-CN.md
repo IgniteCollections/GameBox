@@ -22,6 +22,10 @@
 
 **[查看工具链流程图、上游项目和实测版本](docs/toolchain.zh-CN.md)** · [English](docs/toolchain.md)
 
+**[制作可动像素叠层模型](skills/gamebox-voxel/USAGE.md#sprite-stacking)** · 通过 CLI 或 MCP 复现剑仙，或换用自定义设计。在 Godot 中逐层查看 PNG、播放部件动画并对照原网格。
+
+![剑仙合拢、分层和侧面实机对比](skills/gamebox-voxel/assets/stack-preview.png)
+
 | 制作任务 | 工具分工 |
 | --- | --- |
 | [像素设计稿](examples/character-pipeline/three-forms.md#从设计稿到像素关键帧) | 剑仙案例用 ImageGen 画姿势稿，Node.js 与 @napi-rs/canvas 去底、对齐脚底，分别为 32、64、128 像素三档限色。 |
