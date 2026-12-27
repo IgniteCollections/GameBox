@@ -6,9 +6,9 @@ GameBox 帮助开发者和 AI 按游戏需求找到可直接使用的成品、�
 
 | 需求 | 2D 首选 | 3D 首选 |
 | --- | --- | --- |
-| UI | [UI Lite · 按钮、血条、对话框](docs/2d.md#ui) | [Sci-Fi Essentials · 场景屏幕与交互模板](docs/3d.md#ui) |
-| 模型构建 | [Universal LPC · 拼装角色](docs/2d.md#模型构建) | [Quaternius · 动画角色与场景套件](docs/3d.md#模型构建) |
-| 骨架绑定 | [Skeleton2D · 已绑定角色模板](docs/2d.md#骨架绑定) | [现成骨架与 Mixamo 自动绑定](docs/3d.md#骨架绑定) |
+| UI | [按画风选 9 个 UI 成品与图标案例](docs/2d.md#ui) | [Sci-Fi Essentials · 场景屏幕与交互模板](docs/3d.md#ui) |
+| 模型构建 | [像素人、逐帧与单图动画](docs/2d.md#模型构建) | [Quaternius · 动画角色与场景套件](docs/3d.md#模型构建) |
+| 骨架绑定 | [拆件蒙皮、换装与立绘表情](docs/2d.md#骨架绑定) | [现成骨架与 Mixamo 自动绑定](docs/3d.md#骨架绑定) |
 | 粒子特效 | [PixelFx · 命中、刀光、爆炸](docs/2d-particles.md) | [Effekseer · 可编辑特效包](docs/3d.md#粒子特效) |
 
 按效果最终呈现的位置选分类。3D 游戏里的固定血条查 2D UI，玩家能走近操作的控制台查 3D UI。
