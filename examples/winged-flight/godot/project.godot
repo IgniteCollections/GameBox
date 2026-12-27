@@ -1,0 +1,28 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Y Flight Rig"
+run/main_scene="res://Stage.tscn"
+config/features=PackedStringArray("4.4")
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=640
+
+[dotnet]
+
+project/assembly_name="Y Flight Rig"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

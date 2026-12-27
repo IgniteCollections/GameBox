@@ -1,0 +1,7 @@
+node_modules/
+local/
+godot/.godot/
+godot/*.uid
+godot/*.glb
+godot/*.png
+godot/*.import

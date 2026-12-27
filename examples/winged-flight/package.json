@@ -1,0 +1,13 @@
+{
+  "name": "gamebox-winged-flight",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node check.cjs"
+  },
+  "dependencies": {
+    "gltf-validator": "2.0.0-dev.3.10",
+    "sculta-3d": "0.5.1",
+    "three": "0.188.0"
+  }
+}
