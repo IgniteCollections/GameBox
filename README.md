@@ -13,7 +13,9 @@ GameBox 帮助开发者和 AI 按游戏需求找到可直接使用的成品、�
 | 骨架绑定 | [拆件蒙皮、换装与立绘表情](docs/2d.md#骨架绑定) | [现成骨架与 Mixamo 自动绑定](docs/3d.md#骨架绑定) |
 | 粒子特效 | [PixelFx · 命中、刀光、爆炸](docs/2d-particles.md) | [Effekseer · 可编辑特效包](docs/3d.md#粒子特效) |
 
-**[喷火龙 Y 实战 · 从图片到可旋转的飞行模型](examples/winged-flight/README.md)**　从参考图拆件、逐层体素建模，到 Bob 快速绑定、按动图还原翼膜翻面和 Godot 多视角验收。附可运行脚本。
+**[一张角色图 → 2D、HD-2D、像素叠层 3D](examples/character-pipeline/README.md)**　按体型拆件、绑骨骼和编排动作，一次导出三档图集、场景动图、叠层转台、八视图和 GLB。详见[水墨剑仙制作与换角色流程](examples/character-pipeline/three-forms.md)。
+
+**[喷火龙 Y 专项案例](examples/winged-flight/README.md)**　精细截面建模、Bob 快速绑定、按动图还原翼膜翻面和 Godot 多视角验收。
 
 按效果最终呈现的位置选分类。3D 游戏里的固定血条查 2D UI，玩家能走近操作的控制台查 3D UI。
 

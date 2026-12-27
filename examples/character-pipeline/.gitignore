@@ -1,0 +1,4 @@
+node_modules/
+local/
+viewer/.godot/
+viewer/*.uid
