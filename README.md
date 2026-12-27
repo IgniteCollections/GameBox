@@ -1,107 +1,81 @@
 # GameBox
 
-GameBox 帮助开发者和 AI 按游戏需求找到可直接使用的成品、可修改的模板和专用工具。**先找风格匹配的成品，再考虑局部修改，最后才从零制作。**
+**English** · [简体中文](README.zh-CN.md)　|　[AI Skill](skills/gamebox/SKILL.md) · [Character pipeline](examples/character-pipeline/README.md) · [Arena case study](docs/arena/README.md)
 
-## 美术资源与工具索引
+**GameBox is a game development toolkit for artists, programmers and AI agents.** Start with one character image, export animated pixel sprites and a rigged voxel model, then check how the same character reads in different combat views.
 
-[2D 实测清单与复现步骤](checks/README.md) · [2D 资源导航](docs/2d.md) · [3D 资源导航](docs/3d.md)
+![Arena screenshots, clockwise from top left: side-scrolling lane, HD-2D, 3D and top-down sprites](docs/arena/views.png)
 
-| 需求 | 2D 首选 | 3D 首选 |
-| --- | --- | --- |
-| UI | [按画风选 9 个 UI 成品与图标案例](docs/2d.md#ui) | [Sci-Fi Essentials · 场景屏幕与交互模板](docs/3d.md#ui) |
-| 模型构建 | [像素人、逐帧与单图动画](docs/2d.md#模型构建) | [Quaternius · 动画角色与场景套件](docs/3d.md#模型构建) |
-| 骨架绑定 | [拆件蒙皮、换装与立绘表情](docs/2d.md#骨架绑定) | [现成骨架与 Mixamo 自动绑定](docs/3d.md#骨架绑定) |
-| 粒子特效 | [PixelFx · 命中、刀光、爆炸](docs/2d-particles.md) | [Effekseer · 可编辑特效包](docs/3d.md#粒子特效) |
+**One encounter, four views.** The [arena write-up](docs/arena/README.md) shows how a side lane changes movement, how foreground objects create depth in HD-2D, and how to bake overhead frames that preserve a robot’s face. The repository includes the design notes and screenshots. The playable arena build is separate.
 
-**[一张角色图 → 2D、HD-2D、像素叠层 3D](examples/character-pipeline/README.md)**　按体型拆件、绑骨骼和编排动作，一次导出三档图集、场景动图、叠层转台、八视图和 GLB。详见[水墨剑仙制作与换角色流程](examples/character-pipeline/three-forms.md)。
+## Choose a starting point
 
-**[《青萍守阵》实战 · 同一局割草游戏的四种模式](docs/arena/README.md)**　对照实机画面，设计横版单线战斗、HD-2D 跟随舞台、俯视全向攻击和 3D 骨骼角色。含调参示例和切换验收清单。
-
-**[喷火龙 Y 专项案例](examples/winged-flight/README.md)**　精细截面建模、Bob 快速绑定、按动图还原翼膜翻面和 Godot 多视角验收。
-
-按效果最终呈现的位置选分类。3D 游戏里的固定血条查 2D UI，玩家能走近操作的控制台查 3D UI。
-
-例如接到「做一个像素风近战命中特效」时，先预览 [PixelFx 的 Hit spark](https://pixelfx.io/effects/impacts/hit-spark/)，再按 [接入流程](docs/2d-particles.md) 获取图集和帧数据。代码负责触发、定位和回收。
-
-以下是与素材无关的通用玩法方法，示例使用伪代码。
-
-## 按问题查找
-
-| 遇到的问题 | 推荐方法 | 适用场景 |
-| --- | --- | --- |
-| 落地前按了跳跃，角色却没跳 | [输入缓冲](#输入缓冲) | 平台跳跃、动作连招 |
-| 一帧卡顿后，物理模拟结果明显变化 | [固定时间步长](#固定时间步长) | 自定义物理、战斗模拟 |
-| 子弹密集时，频繁创建和销毁对象造成卡顿 | [对象池](#对象池) | 弹幕、飘字、短时特效 |
-
-## 输入缓冲
-
-把跳跃请求保留一小段时间。角色落地时，如果请求仍然有效，就执行一次跳跃并立即清除请求。
-
-```text
-初始化：跳跃截止时间 = -∞
-
-按下跳跃键时：
-    跳跃截止时间 = 游戏时间 + 0.1 秒
-
-每次更新地面状态后：
-    如果 角色在地面 且 游戏时间 < 跳跃截止时间：
-        跳跃截止时间 = -∞
-        执行跳跃()
-```
-
-**验证手感**：分别在落地前 50 毫秒和 150 毫秒按键。按示例参数，前者应在落地时起跳，后者应过期。持续按住按键也只应触发一次，因此要监听按下事件，并忽略按键自动重复。
-
-## 固定时间步长
-
-渲染帧率会波动。自己管理模拟循环时，可以累积经过的时间，每凑够一个固定步长就推进一次模拟。如果引擎已经提供固定频率的物理回调，直接在回调里更新即可。
-
-```text
-初始化：步长 = 1/60 秒，累计时间 = 0
-
-每个渲染帧：
-    累计时间 += min(本帧耗时, 5 × 步长)
-    当 累计时间 >= 步长：
-        更新模拟(步长)
-        累计时间 -= 步长
-    绘制画面()
-```
-
-**验证结果**：让角色以每秒 6 米的速度匀速移动。在 30、60 和 120 FPS 下分别运行 60 个模拟步，角色都应前进约 6 米。
-
-示例每帧最多补算 5 步，超出的时间会被丢弃。这样能限制卡顿后的计算量，但模拟时间可能落后于现实时间。需要严格同步的联机逻辑应单独处理积压的模拟步。
-
-## 对象池
-
-先用性能分析器确认开销来自对象创建或销毁。以子弹为例，将退场的子弹放回空闲列表，下次发射时优先复用。
-
-```text
-初始化：空闲列表 = []
-
-发射(位置, 方向, 伤害)：
-    子弹 = 空闲列表为空 ? 新建未激活子弹() : 空闲列表.pop()
-    子弹.重置(位置, 方向, 伤害, 寿命, 已命中目标 = [])
-    子弹.激活()
-
-回收(子弹)：
-    如果 子弹未激活：返回
-    子弹.停用并关闭碰撞()
-    子弹.取消计时器和事件订阅()
-    空闲列表.push(子弹)
-```
-
-**验证复用**：让第一发子弹命中目标后回收，再从另一处向同一目标发射。确认复用的子弹能再次命中，且不会被上一次的寿命计时器提前回收。对同一颗子弹连续调用两次回收，空闲列表应只增加一项。
-
-## 后续收录方向
-
-| 分类 | 计划收录 |
+| I want to | Start here |
 | --- | --- |
-| 角色与镜头 | 离地跳跃宽限、镜头跟随、屏幕震动 |
-| 玩法系统 | 状态机、技能冷却、掉落权重 |
-| 关卡与数据 | 地图生成、配置校验、存档迁移 |
-| 开发工具 | 资源批处理、调试面板、性能采样 |
+| Turn an image into a character | [CLI, presets and rig settings](examples/character-pipeline/README.md) · [Ink swordsman workflow](examples/character-pipeline/three-forms.md) |
+| Find a ready-made asset | [2D UI](docs/2d-ui.md) · [Sprites and rigs](docs/2d-characters.md) · [PixelFx](docs/2d-particles.md) · [3D](docs/3d.md) |
+| Match a flight reference | [Wing joints, timing and membrane motion](examples/winged-flight/README.md) |
+| Check what actually ran | [Godot and Ren’Py import tests](checks/README.md) · [2D index](docs/2d.md) |
+| Improve game feel and performance | [Input buffering, fixed steps and pooling](#gameplay-patterns) |
 
-## 贡献指南
+Both READMEs cover setup and usage. The detailed case studies and asset guides are primarily in Chinese.
 
-欢迎通过 [Issues](https://github.com/IgniteCollections/GameBox/issues) 提出开发中遇到的问题，或提交 Pull Request 补充方法与工具。
+## Give an AI agent the workflow
 
-每个条目尽量解决一个具体问题，说明适用场景、最小用法、验证步骤和已知限制。涉及特定引擎或第三方依赖时，请标明已验证的版本。新增条目后，在对应索引中补上入口。
+**With a skills directory**, copy the entire [skills/gamebox](skills/gamebox) folder into it. Keep the path ending in `gamebox/SKILL.md`. For example, from a clone on PowerShell, use the following command for a new Codex installation.
+
+```powershell
+$root = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
+$skills = Join-Path $root 'skills'
+New-Item -ItemType Directory -Force -Path $skills | Out-Null
+$dest = Join-Path $skills 'gamebox'
+if (Test-Path $dest) { throw 'gamebox already exists' }
+Copy-Item -LiteralPath ./skills/gamebox -Destination $dest -Recurse
+```
+
+Try this prompt in a new session.
+
+> $gamebox Build a side-view and a top-down encounter with the same hero. Keep health and cooldowns across switches. Test attacking an enemy directly above the hero.
+
+**For other assistants**, share the [raw skill file](https://raw.githubusercontent.com/IgniteCollections/GameBox/main/skills/gamebox/SKILL.md) or attach it to the conversation. Ask the assistant to follow the relevant recipe. The skill supplies instructions. Running the exporters also requires the checkout and tools below.
+
+## Run the character sample
+
+Tested with Node.js 22, FFmpeg on PATH and Godot 4.4.1 with a graphical display. Set `GODOT_BIN` to the executable if `godot` is unavailable or points to a Windows wrapper. Skip the first line if already cloned.
+
+```sh
+git clone https://github.com/IgniteCollections/GameBox.git
+cd GameBox/examples/character-pipeline
+npm ci --ignore-scripts
+node samples.mjs
+node cli.mjs init local/biped.png biped local/guard 72
+node cli.mjs all local/guard
+npm test
+```
+
+Open the following files under `local/guard/`.
+
+| Output | What to inspect |
+| --- | --- |
+| `sprites/index.json` · `sprites/attack.gif` | 32, 64 and 128 pixels per world unit, pivots and frame timing |
+| `hd/attack.gif` | Pixel sprite on a 3D stage with moving camera |
+| `stack/turn.gif` · `views.png` | Static horizontal slices and eight model views |
+| `character.glb` | Skinned model with animation clips |
+
+For your own art, replace the image, choose `biped`, `quadruped`, `winged` or `custom`, and initialize a new directory. Check `front.png` and adjust `character.json` before rerunning `all`. A single image leaves depth, hidden anatomy and back colors uncertain. Model-only export uses `node cli.mjs build local/guard` and skips Godot.
+
+## Gameplay patterns
+
+| Symptom | Change | Test |
+| --- | --- | --- |
+| A jump pressed just before landing disappears | Buffer a press for 100 ms. Consume it once when grounded. Ignore key repeats. | Press 50 ms and 150 ms before landing. Only the first should jump. |
+| Movement changes with frame rate | Use the engine's physics callback or accumulate time in 1/60 s steps. | At 6 m/s, 60 simulation steps should travel 6 m at 30, 60 and 120 render FPS. |
+| Frequent projectile creation causes spikes | Profile first. Reuse inactive instances and reset timers, collisions and previous hits. | Reuse a projectile against the same target and recycle it twice. The pool should gain one entry. |
+
+[See the full pseudocode in Chinese](README.zh-CN.md#按问题查找). A cap on catch-up steps limits work during a stall but can discard elapsed time. Account for that trade-off in synchronized simulations.
+
+## Contributing and rights
+
+Use [Issues](https://github.com/IgniteCollections/GameBox/issues) to describe a concrete problem. For a pull request include a minimal example, tested versions, verification steps and known limitations. Link the new material from both indexes.
+
+Third-party assets have their own terms. Check attribution, modification and redistribution rights before publishing. No repository-wide open-source license has been selected. Public access alone does not grant a license to reuse code or assets.

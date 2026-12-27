@@ -1,0 +1,4 @@
+interface:
+  display_name: "GameBox"
+  short_description: "Build pixel characters and test combat across cameras"
+  default_prompt: "Use $gamebox to design and verify a playable arena with distinct side-view and top-down combat."
