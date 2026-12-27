@@ -24,8 +24,10 @@
 
 | 制作任务 | 工具分工 |
 | --- | --- |
+| [像素设计稿](examples/character-pipeline/three-forms.md#从设计稿到像素关键帧) | 剑仙案例用 ImageGen 画姿势稿，Node.js 与 @napi-rs/canvas 去底、对齐脚底，分别为 32、64、128 像素三档限色。 |
 | 新角色建模与绑定 | Node.js 运行 GameBox，FFmpeg 和 pngjs 准备像素。GameBox 计算体积、关节和动作，glTF Transform 写出 GLB，Khronos glTF Validator 校验文件。 |
 | 播放与导出图集 | Godot 从导出的模型采样，pngjs 把透明帧打成图集。Godot 再用图集搭建 HD-2D 舞台，FFmpeg 合成预览。 |
+| [刀光、命中与粒子](examples/character-pipeline/three-forms.md#分开制作刀光命中与实时粒子) | PixelFx 提供刀光和火花序列帧，原演示另用脚本生成墨滴。仓库提供 [Godot 双图集配置](examples/character-pipeline/effects.example.json)。 |
 | 飞行精修案例 | Three.js 提供骨骼计算。Bob 可另做快速绑定，Sculta 检查静态副本。Agent3D 只做过对照测试。 |
 
 ## 运行角色样例

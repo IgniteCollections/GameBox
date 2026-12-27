@@ -1,0 +1,32 @@
+{
+  "attack": [
+    {
+      "file": "fx/sword-slash.png",
+      "columns": 5,
+      "rows": 5,
+      "count": 24,
+      "fps": 30,
+      "start": 0.1,
+      "at": [
+        0.28,
+        0.5,
+        0.15
+      ],
+      "ppu": 112
+    },
+    {
+      "file": "fx/hit-spark.png",
+      "columns": 4,
+      "rows": 4,
+      "count": 16,
+      "fps": 30,
+      "start": 0.4,
+      "at": [
+        0.67,
+        0.56,
+        0.22
+      ],
+      "ppu": 144
+    }
+  ]
+}

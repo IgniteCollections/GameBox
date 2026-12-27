@@ -24,8 +24,10 @@
 
 | Workflow | What each project contributes |
 | --- | --- |
+| [Pixel design](examples/character-pipeline/three-forms.md#从设计稿到像素关键帧) | The swordsman study used ImageGen for poses and Node.js with @napi-rs/canvas for background removal, foot alignment and separate palettes at 32, 64 and 128 px. |
 | New character | Node.js runs GameBox. FFmpeg and pngjs prepare pixels. GameBox builds the volume, joints and motion. glTF Transform writes the GLB and Khronos glTF Validator checks it. |
 | Playback and sprites | Godot samples the exported animation. pngjs packs transparent frames into atlases. Godot renders the HD-2D stage and FFmpeg encodes the previews. |
+| [Effects and particles](examples/character-pipeline/three-forms.md#分开制作刀光命中与实时粒子) | PixelFx supplied slash and impact sheets. The original demo added scripted ink droplets. The [Godot example](examples/character-pipeline/effects.example.json) schedules two independent sheets. |
 | Wing motion study | Three.js supplies rig math. Bob offers a separate quick rig. Sculta checks a static copy. Agent3D was evaluated only. |
 
 ## Run the character sample

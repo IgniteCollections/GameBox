@@ -4,6 +4,12 @@
 
 Start with the general pipeline for a new character. **GameBox defines part masks, depth profiles, joints, weights and motion timing.** Six upstream projects handle execution, image I/O, serialization, validation and playback. PNG, JSON and GLB files connect the stages.
 
+## Pixel design and effects in the swordsman study
+
+The original art workflow used ImageGen for 25 key poses. A local Node.js script used [@napi-rs/canvas 1.2.1](https://github.com/Brooooooklyn/canvas) to remove the green background, align each foot pivot, sample a 5×5 grid per pixel and map to three palettes. The [32, 64 and 128 px comparison](../examples/character-pipeline/pixel-tiers.png) uses 12, 21 and 36 distinct opaque colors. The general exporter preserves source colors and accepts replacement frames in `art/`.
+
+PixelFx supplied two pre-rendered sheets. Canvas code added live ink droplets in the original demo. The [Godot preview](../examples/character-pipeline/attack-fx.gif) uses [two timed layers](../examples/character-pipeline/effects.example.json). At 30 FPS the slash starts at frame 3 and simulated contact at frame 12. The stage reads the validated events from the sprite index. In a game, trigger sparks on actual contact. Neither the art generator nor the sheet library is a required runtime dependency. See the [setup and credits](../examples/character-pipeline/three-forms.md#分开制作刀光命中与实时粒子).
+
 ## General character pipeline
 
 ```mermaid

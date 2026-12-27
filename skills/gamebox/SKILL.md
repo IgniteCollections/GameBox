@@ -22,6 +22,7 @@ Paths below start at the GameBox repository root. Use an existing checkout when 
 | Model brief and handoff | docs/model-handoff.md |
 | Open-source dependencies, file flow, optional rigging and validation | docs/toolchain.md or docs/toolchain.zh-CN.md |
 | Sprite sheets, cutouts, rigging | docs/2d-characters.md |
+| Pixel design, pose sheets, per-tier palettes and timed FX | examples/character-pipeline/three-forms.md and examples/character-pipeline/effects.example.json |
 | Combat effects and timing | docs/2d-particles.md |
 | 3D models, rigs or effects | docs/3d.md |
 | Character from one image | examples/character-pipeline/README.md and examples/character-pipeline/three-forms.md |
@@ -30,6 +31,8 @@ Paths below start at the GameBox repository root. Use an existing checkout when 
 | Existing import and playback tests | checks/README.md |
 
 ## Choose and adapt assets
+
+For pixel design, test the smallest silhouette and widest pose first. Keep the same foot baseline, handedness and equipment across poses. Sample each tier from the source and protect signature colors. The general packer preserves source colors. Separate the character, baked slash, impact sheet and any runtime particles. A preview event can simulate contact, but actual hits need runtime confirmation.
 
 Prefer a compatible local asset or a finished pack with an author download, preview, format and compatible terms. Check PixelFx for pixel slashes or impacts. Record the author, license, edits and actual import or playback status. Trigger a slash on swing and an impact on confirmed contact. If no pack fits, identify the missing feature before customizing. Keep private inputs and generated builds local unless distribution is requested.
 

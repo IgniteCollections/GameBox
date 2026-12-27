@@ -1,5 +1,7 @@
 # 2D 粒子特效
 
+[实测案例：用两张图集组合刀光和火花](../examples/character-pipeline/three-forms.md#分开制作刀光命中与实时粒子) · [可复制的时间轴配置](../examples/character-pipeline/effects.example.json)
+
 **首选 [PixelFx 成品库](https://pixelfx.io/)**。像素风命中、刀光、爆炸、法术等短动画先查现成序列帧。需要随风改变方向、逐颗碰撞或持续跟随的烟尘，再考虑实时粒子。两者也可以组合，例如命中主体用成品，飞散碎片用物理模拟。
 
 ## 从一句需求找到素材

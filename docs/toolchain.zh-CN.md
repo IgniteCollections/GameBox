@@ -4,6 +4,13 @@
 
 **做新角色，从通用流程开始。** 六个开源项目分别承担脚本运行、图像处理、模型写入、文件校验和引擎预览。GameBox 负责决定像素属于哪个部件、每层有多厚、关节如何连接、动作如何采样。工具之间传递 PNG、JSON 和 GLB，换角色主要改输入和配置。
 
+## 剑仙案例的像素设计与粒子特效
+
+通用导出器之外，剑仙原例还有两条美术制作流程。ImageGen 是生成式绘图工具，PixelFx 是素材来源，两者都无需随通用脚本安装。
+
+- **设计稿 → 像素图集。** ImageGen 生成 25 个姿势，本地 Node.js 脚本通过 [@napi-rs/canvas 1.2.1](https://github.com/Brooooooklyn/canvas) 读像素、去绿底、统一脚底锚点、按三套色板量化。查看[三档实图和设计要求](../examples/character-pipeline/three-forms.md#从设计稿到像素关键帧)。通用脚本用 pngjs 保留源色，精修帧可放入 `art/`。
+- **素材与实时粒子 → 动作预览。** PixelFx 刀光、火花图集重新着色，剑仙演示用 Canvas 脚本额外绘制墨滴与水波。通用 [forms.mjs](../examples/character-pipeline/forms.mjs) 检查特效配置和 PNG 网格并写入图集索引，[stage.gd](../examples/character-pipeline/viewer/stage.gd) 按动作时间播放。参见[双特效预览与接入步骤](../examples/character-pipeline/three-forms.md#分开制作刀光命中与实时粒子)。
+
 ## 1. 通用角色流程
 
 ```mermaid
