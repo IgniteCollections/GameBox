@@ -18,6 +18,16 @@
 | 4. Rig and animate | Joint hierarchy, pivots, weights, attachment points and action clips | [Wing motion study](examples/winged-flight/README.md) |
 | 5. Export and verify | Editable inputs, animated GLB, sprite atlases and an engine check at the intended scale | [Handoff checklist](docs/model-handoff.md) |
 
+## How the open-source tools fit together
+
+**[Integration diagrams, upstream links and tested versions](docs/toolchain.md)** · [中文工具链说明](docs/toolchain.zh-CN.md)
+
+| Workflow | What each project contributes |
+| --- | --- |
+| New character | Node.js runs GameBox. FFmpeg and pngjs prepare pixels. GameBox builds the volume, joints and motion. glTF Transform writes the GLB and Khronos glTF Validator checks it. |
+| Playback and sprites | Godot samples the exported animation. pngjs packs transparent frames into atlases. Godot renders the HD-2D stage and FFmpeg encodes the previews. |
+| Wing motion study | Three.js supplies rig math. Bob offers a separate quick rig. Sculta checks a static copy. Agent3D was evaluated only. |
+
 ## Run the character sample
 
 Tested with Node.js 22, FFmpeg on PATH and Godot 4.4.1 with a graphical display. Set `GODOT_BIN` to the executable if `godot` is unavailable or points to a Windows wrapper. Skip the first line if already cloned.

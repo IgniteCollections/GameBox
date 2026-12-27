@@ -8,6 +8,8 @@
 
 ## 从干净目录复跑
 
+[工具链分支图](../../docs/toolchain.zh-CN.md)展示精修绑定、Bob 快速绑定和 Sculta 静态检查如何分别使用同一个母版。
+
 准备 [Node.js 22](https://nodejs.org/)、[FFmpeg 和 ffprobe](https://ffmpeg.org/download.html)、[Godot 4.4.1](https://godotengine.org/download/archive/4.4.1-stable/)，确认能从终端运行。以下用 Windows PowerShell，从仓库根目录开始。运行游戏需要可用的图形环境。
 
 ```powershell

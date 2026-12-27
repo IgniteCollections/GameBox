@@ -18,6 +18,16 @@
 | 4. 骨骼与动作 | 关节层级、转轴、蒙皮权重、挂点和动作片段 | [飞行动作精修](examples/winged-flight/README.md) |
 | 5. 导出与验收 | 可编辑源文件、带动作的 GLB、像素图集和目标引擎实测记录 | [交付清单](docs/model-handoff.md) |
 
+## 用了哪些开源项目，怎样配合
+
+**[查看工具链流程图、上游项目和实测版本](docs/toolchain.zh-CN.md)** · [English](docs/toolchain.md)
+
+| 制作任务 | 工具分工 |
+| --- | --- |
+| 新角色建模与绑定 | Node.js 运行 GameBox，FFmpeg 和 pngjs 准备像素。GameBox 计算体积、关节和动作，glTF Transform 写出 GLB，Khronos glTF Validator 校验文件。 |
+| 播放与导出图集 | Godot 从导出的模型采样，pngjs 把透明帧打成图集。Godot 再用图集搭建 HD-2D 舞台，FFmpeg 合成预览。 |
+| 飞行精修案例 | Three.js 提供骨骼计算。Bob 可另做快速绑定，Sculta 检查静态副本。Agent3D 只做过对照测试。 |
+
 ## 运行角色样例
 
 实测使用 Node.js 22、可在命令行调用的 FFmpeg 和带图形环境的 Godot 4.4.1。找不到 `godot` 或命令指向 Windows 包装脚本时，将 `GODOT_BIN` 设为实际可执行文件路径。已有仓库可直接进入示例目录。

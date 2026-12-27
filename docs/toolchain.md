@@ -1,0 +1,103 @@
+# How GameBox connects the open-source tools
+
+[Home](../README.md) · [简体中文](toolchain.zh-CN.md) · [Asset handoff](model-handoff.md)
+
+Start with the general pipeline for a new character. **GameBox defines part masks, depth profiles, joints, weights and motion timing.** Six upstream projects handle execution, image I/O, serialization, validation and playback. PNG, JSON and GLB files connect the stages.
+
+## General character pipeline
+
+```mermaid
+flowchart TD
+  I["Reference image"] --> F["FFmpeg + pngjs"]
+  F --> S["front.png + character.json"]
+  S --> G["GameBox: parts, volume, joints, weights, clips"]
+  G --> T["glTF Transform"]
+  T --> V["Khronos glTF Validator"]
+  V --> B["character.glb + report.json"]
+  B --> C["Godot: capture.gd"]
+  C --> P["Views, motion frames, transparent frames"]
+  P --> A["forms.mjs + pngjs"]
+  A --> D["Sprite sheets + index.json"]
+  D --> H["Godot: stage.gd"]
+  G --> L["slices.png"]
+  L --> H
+  B -->|report.json| H
+  H --> E["FFmpeg"]
+  P --> E
+  D --> E
+  E --> O["Views, sprite GIFs, HD-2D previews, stack turntable"]
+```
+
+| Upstream project | Integration | Responsibility |
+| --- | --- | --- |
+| [Node.js] 22 | [cli.mjs](../examples/character-pipeline/cli.mjs) | Runs the JS modules and launches FFmpeg and Godot as child processes |
+| [FFmpeg] 9.0.2 in this test | External executable | Pipes a scaled first frame to Node as RGBA PNG. Assembles views and GIFs. Its companion ffprobe checks duration and frame counts |
+| [pngjs] 7.0.0 | npm library | Decodes source pixels and encodes masks, palette, slices and atlases |
+| [glTF Transform] 4.5.1 | core and extensions packages | [model.mjs](../examples/character-pipeline/model.mjs) supplies geometry, joints, weights and tracks. Document organizes them, KHR_materials_unlit preserves palette colors and NodeIO serializes the GLB |
+| Khronos [glTF Validator] 2.0.0-dev.3.10 | gltf-validator npm package | Checks bytes in memory. GameBox requires zero errors and warnings before writing this build’s GLB and report |
+| [Godot] 4.4.1 | External engine | [capture.gd](../examples/character-pipeline/viewer/capture.gd) loads the exported GLB and seeks its animations. [stage.gd](../examples/character-pipeline/viewer/stage.gd) renders the sprite stage and slice turntable |
+
+From the repository root, install the npm packages and run this sample. Have Node, FFmpeg and a graphical Godot installation available. Set `GODOT_BIN` to the executable if needed.
+
+```sh
+cd examples/character-pipeline
+npm ci --ignore-scripts
+node samples.mjs
+node cli.mjs init local/biped.png biped local/guard 72
+node cli.mjs all local/guard
+```
+
+- **init** writes `front.png` and `character.json` in a fresh folder. Adjust the silhouette, masks, pivots and poses before export.
+- **build** takes those inputs plus optional layer, side and back guides. It writes part images, `slices.png`, `character.glb` and `report.json`. With inputs ready, this stage needs only Node and its npm dependencies.
+- **preview** reads an existing GLB and matching report to render eight views and animation previews. Rebuild after changing the model.
+- **all** builds and previews, adding transparent capture, three sprite resolutions, HD-2D playback and a turntable. Skip init when iterating on the same folder.
+
+**Trace one action.** The GLB holds the attack animation. The report holds clip names, frame counts, rates and loop flags. Godot samples `attack` into `transparent/attack0000.png` and subsequent frames. [forms.mjs](../examples/character-pipeline/forms.mjs) prefers matching overrides in `art/`, produces three atlases including `sprites/attack-128.png`, and records pivots in `sprites/index.json`. The stage reads the highest tier and FFmpeg encodes `hd/attack.gif`. Frame overrides affect sprites and stage playback. Modify `character.json` to change the rigged animation.
+
+The turntable uses `slices.png` and grid dimensions from the report to display static volume. Deliver the skinned GLB for free-angle animation. Check material extension support, scale, axes and joint motion in the target engine.
+
+## Separate paths in the winged example
+
+Run these commands inside [examples/winged-flight](../examples/winged-flight/README.md). The scripts expect the example’s part names and topology. Its static master comes from custom cross sections.
+
+```mermaid
+flowchart TD
+  M["model.cjs + verify.cjs"] --> S["Charizard-Y.glb"]
+  S --> R["rig.cjs + Three.js + keys.json"]
+  R --> Y["Y.glb / Flight"]
+  Y --> C["check.cjs + Khronos glTF Validator"]
+  C --> G["godot/Y.glb"]
+  S -->|copy| B["base.glb + fitted.pipe"]
+  B --> X["Bob CLI"]
+  X --> F["fitted.glb"]
+  F --> U["restore.cjs"]
+  B -->|base.glb| U
+  U --> Z["fittedUV.glb / clip"]
+  Z --> Q["check.cjs --bob"]
+  S --> W["sculta.mjs / WASM"]
+  W --> P["sculta.glb + sculta-report.json"]
+```
+
+- **Reference fit with [Three.js] 0.188.0.** Run `npm ci --ignore-scripts` and `npm run build`. [build.cjs](../examples/winged-flight/build.cjs) builds and verifies the volume. [rig.cjs](../examples/winged-flight/rig.cjs) combines keys.json with Three.js vector, quaternion and matrix math. GameBox writes the skin and animation itself. [check.cjs](../examples/winged-flight/check.cjs) verifies the file, joints and clips before the build copies the 92-joint Flight model to Godot.
+- **Quick rig with [Bob] 1.3.1.** Install the CLI separately and follow the [rigging commands](../examples/winged-flight/README.md#快速绑定). The [pipe script](../examples/winged-flight/fitted.pipe) maps Y-up to Z-up and drives a bird rig. This export lost the palette. [restore.cjs](../examples/winged-flight/restore.cjs) matches parts and rest triangles to transfer rig data onto the original UV mesh. Run `npm test -- --bob` to check the 32-joint clip. Rebind after topology changes.
+- **Static round trip with [Sculta] 0.5.1.** Installed with the flight packages. Only `node sculta.mjs` runs the [WASM session](../examples/winged-flight/sculta.mjs). The test retained 15 meshes and one image. Geometry validation returned `false`. Relaxed loading allowed inspection to continue. Keep this copy separate from the animated master.
+- **Comparison only.** [Agent3D] 0.4.6 previously retained parts but lost the texture. Neither build calls it. The general pipeline also runs without Three.js, Bob or Sculta.
+
+## Provenance and verification
+
+The [general lockfile](../examples/character-pipeline/package-lock.json) records MIT for pngjs and glTF Transform and Apache-2.0 for the validator. Its indirect dependencies include property-graph and ktx-parse. The [flight lockfile](../examples/winged-flight/package-lock.json) records MIT for Three.js and GPL-3.0-or-later for sculta-3d. Check the relevant upstream notices for [Node.js](https://github.com/nodejs/node/blob/main/LICENSE), [FFmpeg builds](https://ffmpeg.org/legal.html), [Godot](https://godotengine.org/license/) and [Bob](https://github.com/Bndrwe/bob). [PixelFx](2d-particles.md) supplies optional effect sheets via effects.json. Track asset permissions separately.
+
+A clean run with Node 22.23.1, FFmpeg 9.0.2 and Godot 4.4.1 produced six joints, six clips and eight views for the robot. ffprobe measured 80 frames over four seconds for its turntable. The fitted and Bob flight files passed the example checks. The Sculta geometry result above remains unresolved. These counts belong to the samples.
+
+The installed sculta-3d 0.5.1 package names [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) in its repository field. The original shortlist also referenced [devutilities/sculta-3d](https://github.com/devutilities/sculta-3d). Use the locked npm release to reproduce the run.
+
+[Node.js]: https://github.com/nodejs/node
+[FFmpeg]: https://github.com/FFmpeg/FFmpeg
+[pngjs]: https://github.com/pngjs/pngjs
+[glTF Transform]: https://github.com/donmccurdy/glTF-Transform
+[glTF Validator]: https://github.com/KhronosGroup/glTF-Validator
+[Godot]: https://github.com/godotengine/godot
+[Three.js]: https://github.com/mrdoob/three
+[Bob]: https://github.com/Bndrwe/bob/releases/tag/v1.3.1
+[Sculta]: https://www.npmjs.com/package/sculta-3d/v/0.5.1
+[Agent3D]: https://github.com/Osaka-Research/agent3d/tree/724f21fc4a25279a36cd7b813d7aea7e1baa83f3

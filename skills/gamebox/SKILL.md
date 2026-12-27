@@ -20,6 +20,7 @@ Paths below start at the GameBox repository root. Use an existing checkout when 
 | Request | Recipe |
 | --- | --- |
 | Model brief and handoff | docs/model-handoff.md |
+| Open-source dependencies, file flow, optional rigging and validation | docs/toolchain.md or docs/toolchain.zh-CN.md |
 | Sprite sheets, cutouts, rigging | docs/2d-characters.md |
 | Combat effects and timing | docs/2d-particles.md |
 | 3D models, rigs or effects | docs/3d.md |

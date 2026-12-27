@@ -10,6 +10,8 @@
 
 ## 直接运行
 
+先看[开源工具分工与文件流向](../../docs/toolchain.zh-CN.md)。通用流程可独立运行，无需安装飞行案例的依赖。
+
 使用 Node.js 22、FFmpeg、Godot 4.4.1。预览需要图形环境。Windows 若 `godot` 是 .cmd 包装器，先将 `$env:GODOT_BIN` 设为实际 Godot 控制台 exe 的完整路径。只建模和验证 GLB 无需启动 Godot。
 
 ```powershell
