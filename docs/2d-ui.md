@@ -50,7 +50,7 @@
 
 **例子：丛林闯关结算窗。** [CraftPix · Free Jungle Cartoon 2D Game UI](https://craftpix.net/freebies/free-jungle-cartoon-2d-game-ui/) 提供矢量源素材及 139 张 PNG。按[免费素材许可](https://craftpix.net/file-licenses/)使用，避免把原文件作为素材包再次分发。
 
-1. 走页面的免费下载流程，若出现登录提示使用自己的账号。先用 PNG 核对弹窗与按钮，只有需要改比例或拆除内嵌文字时才编辑矢量源稿。
+1. 走页面的免费下载流程，实测需要登录，本轮未取得源包。先用 PNG 核对弹窗与按钮，只有需要改比例或拆除内嵌文字时才编辑矢量源稿。
 2. 将装饰叶片和木牌主体分开处理。叶片固定在角上，木牌中部伸缩。分数、关卡名和奖励数量改成动态文本。
 3. 按钮分配给重试与下一关，结算完成前禁用下一关。点击后锁定输入，场景切换只执行一次。
 4. 测试零分、六位分数、最后一关和窄屏。最后一关把下一关切换为返回地图，检查装饰没有遮挡触摸区域。
@@ -77,7 +77,7 @@
 
 **例子：非商业短篇的对话、存档和设置界面。** [lenlen403 · Simple GUI Kit for Ren'Py](https://lenlen403.itch.io/simple-gui-kit-for-renpy) 提供 1920 × 1080 工程。CC BY-NC-SA 4.0 仅适用于符合非商业条件的使用。计划销售时优先换用上方 CC0 皮肤。
 
-1. 下载 RAR，解压到独立项目目录，保留 game 层级。先在 Ren'Py 启动器运行示例，记录它的界面、字体和脚本依赖。
+1. 实测下载名为 simple gui kit.7z。解压到独立目录。原包的两个开发用 .rpe 插件在 Ren'Py 8.6.2 下触发 pygame_sdl2.rwobject 导入错误。保留原包，在干净项目的 game 目录仅复制 gui、images、audio、.rpy、.ttf 和 .otf。不要复制插件、旧 .rpyc、存档和缓存。按[验证步骤](../checks/README.md)运行分支测试。
 2. 新项目可基于副本替换剧情。已有项目逐项比较 gui.rpy、screens.rpy 和资源路径，合并所需界面，保留自己的剧情、存档标识和自定义屏幕。
 3. 配置中文字体和换行，分别打开对话、选择、历史和存读档界面。验证旧存档可读、长文本不遮住快捷按钮。
 4. 署名 lenlen403 并链接作品页，附[许可](https://creativecommons.org/licenses/by-nc-sa/4.0/)、注明改动。分发改编界面时遵循相同许可，另核对字体条款。

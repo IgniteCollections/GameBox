@@ -4,6 +4,8 @@ GameBox 帮助开发者和 AI 按游戏需求找到可直接使用的成品、�
 
 ## 美术资源与工具索引
 
+[2D 实测清单与复现步骤](checks/README.md) · [2D 资源导航](docs/2d.md) · [3D 资源导航](docs/3d.md)
+
 | 需求 | 2D 首选 | 3D 首选 |
 | --- | --- | --- |
 | UI | [按画风选 9 个 UI 成品与图标案例](docs/2d.md#ui) | [Sci-Fi Essentials · 场景屏幕与交互模板](docs/3d.md#ui) |

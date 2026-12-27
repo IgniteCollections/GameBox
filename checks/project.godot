@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="GameBox 2D Checks"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[display]
+window/size/viewport_width=1180
+window/size/viewport_height=660
