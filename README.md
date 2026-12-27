@@ -15,6 +15,8 @@ GameBox 帮助开发者和 AI 按游戏需求找到可直接使用的成品、�
 
 **[一张角色图 → 2D、HD-2D、像素叠层 3D](examples/character-pipeline/README.md)**　按体型拆件、绑骨骼和编排动作，一次导出三档图集、场景动图、叠层转台、八视图和 GLB。详见[水墨剑仙制作与换角色流程](examples/character-pipeline/three-forms.md)。
 
+**[《青萍守阵》实战 · 同一局割草游戏的四种模式](docs/arena/README.md)**　对照实机画面，设计横版单线战斗、HD-2D 跟随舞台、俯视全向攻击和 3D 骨骼角色。含调参示例和切换验收清单。
+
 **[喷火龙 Y 专项案例](examples/winged-flight/README.md)**　精细截面建模、Bob 快速绑定、按动图还原翼膜翻面和 Godot 多视角验收。
 
 按效果最终呈现的位置选分类。3D 游戏里的固定血条查 2D UI，玩家能走近操作的控制台查 3D UI。
