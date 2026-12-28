@@ -1,5 +1,7 @@
 # 2D 角色、逐帧动画与骨架
 
+像素场景默认保留主角原画，用 SpriteKiln 批量制作 NPC，换装交给 Spiffy。参见[分工、图集转换和运行时换装验证](../examples/pixel-scene/tools.md)。
+
 [2D 导航](2d.md) · [UI 成品库](2d-ui.md) · [命中特效](2d-particles.md)
 
 先看手里有什么，再决定要交付什么。能播放的动画图集和能在运行时旋转关节的模型是两种交付物。

@@ -1,4 +1,4 @@
 interface:
   display_name: "GameBox"
   short_description: "Build stacked scenery, eight-way sprites and game-ready models"
-  default_prompt: "Use $gamebox to build and verify the requested game assets. For pixel scenes use sprite stacking scenery and eight-direction 2D actors."
+  default_prompt: "Use $gamebox to build and verify game assets. Default to sprite stacking scenery, native 2D pixel heroes, SpriteKiln NPCs, Spiffy equipment and PixelFX effects."

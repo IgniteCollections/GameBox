@@ -22,7 +22,7 @@ func _ready():
     if batch: get_tree().create_timer(20.0).timeout.connect(func(): get_tree().quit(1))
     var config = load(path).data
     var folder = path.get_base_dir()
-    var world_path = folder.path_join(config.world)
+    var world_path = folder.path_join(config.world).simplify_path()
     add_child(stage)
     add_child(actor)
     add_child(camera)
@@ -40,7 +40,7 @@ func _ready():
     update_view(0.0)
     if batch:
         if args[0] == "check": verify()
-        else: capture.call_deferred()
+        else: capture.call_deferred(args)
 
 func update_view(dt):
     var step = stage.group_size / stage.levels_per_unit
@@ -87,8 +87,12 @@ func verify():
     for i in actor.clips.size():
         actor.play(i)
         var motion = actor.clips[i]
+        var start = 0.0
         for k in motion.frames.size():
-            actor.elapsed = (k + 0.5) * motion.duration / motion.frames.size()
+            var length = motion.duration / motion.frames.size()
+            if motion.has("durations_ms"): length = motion.durations_ms[k] / 1000.0
+            actor.elapsed = start + length * 0.5
+            start += length
             for d in 8:
                 for delta in [-22.49, 0.0, 22.49, 22.51]:
                     actor.sample_pose(actor.heading - deg_to_rad(d*45.0 + delta))
@@ -101,10 +105,17 @@ func verify():
         if actor.frame != int(motion.frames[0 if motion.loop else -1]) * 8:
             get_tree().quit(1)
             return
-    print("PASS stacks=", stage.materials.size(), " clips=", actor.clips.size(), " directions=8")
+    print("PASS stacks=", stage.materials.size(), " clips=", actor.clips.size(), " directions=8 effects=", actor.effects.size())
     get_tree().quit()
 
-func capture():
+func capture(args):
+    if args.size() >= 4:
+        var index = actor.clips.map(func(c): return c.name).find(args[2])
+        if index < 0 or not args[3].is_valid_float():
+            get_tree().quit(1)
+            return
+        actor.play(index)
+        actor.elapsed = float(args[3])
     var folder = ProjectSettings.globalize_path("res://../local-shots/")
     DirAccess.make_dir_recursive_absolute(folder)
     for i in 10:

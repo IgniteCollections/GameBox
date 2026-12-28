@@ -1,6 +1,6 @@
 ---
 name: gamebox
-description: "Use GameBox for game-ready assets, sprite stacking environments, eight-direction 2D pixel animation, rigged models and engine checks. 像素场景默认环境逐层堆叠、人物八方向 2D 动画。支持多视图拆件、绑定和引擎验收。"
+description: "GameBox builds sprite stacking scenery, native 2D pixel heroes, SpriteKiln NPCs, Spiffy equipment and PixelFX effects. 像素场景、八方向动画、分层换装、特效、角色建模和引擎验收。"
 ---
 
 # GameBox
@@ -10,6 +10,19 @@ Answer in the user's language. Keep their engine, art direction, platform and re
 ## Core pixel scene workflow · 核心像素场景制作方法
 
 For pixel scenes, miniature worlds and orbiting pixel cameras, default to **Sprite Stacking for scenery and independent eight-direction 2D pixel animation for actors**. Follow `examples/pixel-scene/README.md`. Respect explicit alternatives. The standalone character and GLB recipes below apply to separate asset requests.
+
+### Default asset routing · 主角、NPC、装备与特效
+
+Read `examples/pixel-scene/tools.md` for the requested branches. Use only the dependencies they need. The four responsibilities can run in parallel as separate asset streams.
+
+| Asset | Default production and handoff |
+| --- | --- |
+| 主角 · Hero | Preserve native 2D pixels and authored timing. Align eight directional strips by foot pivot. Keep a weapon-free base for swappable items. Never silently replace the hero with an NPC render. |
+| NPC | Use SpriteKiln YAML, explicit eight directions and per-frame sockets. Validate, render, inspect QA and import the atlas JSON via `assemble.py --npc`. Keep timings, events, normal and emissive maps. A reference image guides the spec. It cannot supply unseen poses by itself. |
+| 装备 · Equipment | Use Spiffy Asset Studio slots for heroes or NPCs. Keep independent transparent parts, pivots and facing-specific draw order. Export the live rig and verify A → B → A with `check_gear.gd`. Baking two SpriteKiln kits produces two renders. Runtime swapping needs a live slot or an engine attachment using the correct sockets. |
+| 特效 · Effects | Search patch-gg/pixelfx, render the effect alone with `--sheet`, run its check, keep PNG, JSON and notices. Bind by clip, time and pivot using `assemble.py --fx`. Use actual collision events for impacts. |
+
+Inspect a close-up of each branch in the same stacked environment. Record repeated directions, clipping, duplicate weapons, inferred art and untested runtime behavior. Keep the Spiffy rig test separate from atlas playback. Neural generation and ComfyUI are optional.
 
 1. Build terrain, architecture, bridges and vegetation as transparent horizontal PNG slices per object. Keep a shared X/Z origin, signed heights, scale and empty gaps. Pack and render real layers. Verify with an exploded view. A pixel filter over an intact mesh cannot demonstrate stacking.
 2. Reuse supplied pixel art first. Draw missing poses in the same palette and proportions. Keep the character independent of the environment mesh. Every action uses the same eight columns in screen order **正面、右前、右侧、右后、背面、左后、左侧、左前** (front through right to back, then through left). Preserve foot pivots and equipment handedness. Disclose inferred or mirrored poses.
@@ -30,6 +43,7 @@ Paths below start at the GameBox repository root. Use an existing checkout when 
 | --- | --- |
 | Model brief and handoff | docs/model-handoff.md |
 | Pixel scenes, sprite stacking environments, eight-way 2D actors | examples/pixel-scene/README.md |
+| Native hero, SpriteKiln NPC, Spiffy slots, PixelFX integration | examples/pixel-scene/tools.md |
 | Standalone voxel assets, individual PNG layers, original volumetric Qingping swordsman or local voxel MCP | skills/gamebox-voxel/SKILL.md |
 | Open-source dependencies, file flow, optional rigging and validation | docs/toolchain.md or docs/toolchain.zh-CN.md |
 | Sprite sheets, cutouts, rigging | docs/2d-characters.md |
@@ -45,7 +59,7 @@ Paths below start at the GameBox repository root. Use an existing checkout when 
 
 For pixel design, test the smallest silhouette and widest pose first. Keep the same foot baseline, handedness and equipment across poses. Sample each tier from the source and protect signature colors. The general packer preserves source colors. Separate the character, baked slash, impact sheet and any runtime particles. A preview event can simulate contact, but actual hits need runtime confirmation.
 
-Prefer a compatible local asset or a finished pack with an author download, preview, format and compatible terms. Check PixelFx for pixel slashes or impacts. Record the author, license, edits and actual import or playback status. Trigger a slash on swing and an impact on confirmed contact. If no pack fits, identify the missing feature before customizing. Keep private inputs and generated builds local unless distribution is requested.
+Prefer a compatible local asset or a finished pack with an author download, preview, format and compatible terms. Check [PixelFX](https://github.com/patch-gg/pixelfx) for pixel slashes or impacts. Record the author, license, edits and actual import or playback status. Trigger a slash on swing and an impact on confirmed contact. If no pack fits, identify the missing feature before customizing. Keep private inputs and generated builds local unless distribution is requested.
 
 ## Build a standalone character
 

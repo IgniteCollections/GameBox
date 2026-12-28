@@ -4,3 +4,4 @@ viewer/.godot/
 viewer/local/
 local-shots/
 local/
+__pycache__/

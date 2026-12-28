@@ -4,6 +4,17 @@
 
 ## Default for pixel scenes
 
+Follow the [integration guide and CLI examples](../examples/pixel-scene/tools.md) from `examples/pixel-scene`. Each branch can be updated independently.
+
+| Source | What GameBox receives | What to check |
+| --- | --- | --- |
+| Native 2D hero art | Eight aligned columns, foot pivot and authored clips | Preserve the hero's palette and silhouette. Redraw hidden views and remove equipment from the base. |
+| [SpriteKiln](https://github.com/LucasJRamos/spritekiln) NPCs | YAML → PNG and JSON → `assemble.py --npc` | Pillow reorders full cells. Keep millisecond timings, auxiliary maps and direction-specific event/socket tracks. Review overhangs and QA. |
+| [Spiffy](https://github.com/JaySpiffy/GameAssetStudio) equipment | Independent slot textures and a Godot live rig | Use `check_gear.gd` on two named loadouts. Rig transforms require explicit alignment to a different sprite atlas. |
+| [PixelFX](https://github.com/patch-gg/pixelfx) | Node.js renders PNG and metadata → `assemble.py --fx` | Verify pivot, FPS, direction, trigger and notices. Preview timing cannot confirm a gameplay hit. |
+
+The viewer tests one actor configuration at a time. The Spiffy rig is checked separately. The tested paths need no image generation weights. ComfyUI was used only for transparent nearest-neighbor scaling. The historical standalone model workflows below have their own inputs.
+
 The [pixel scene kit](../examples/pixel-scene/README.md) runs in Godot 4.4.1. GameBox packs aligned scenery PNG layers into sparse tiles with grid coordinates. Godot draws horizontal quads with nearest sampling. The artist supplies eight aligned strips of character poses. A separate packer joins them into a sprite sheet. Camera yaw selects the column while clip time selects the row. Optional Node.js voxel recipes supply scenery layers. The sprite sheet preserves neither a rig nor continuous viewing angles. Check mirrored equipment, thin edges and occlusion.
 
 ## Standalone models

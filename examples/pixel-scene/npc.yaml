@@ -1,0 +1,37 @@
+spritekiln: 1
+name: qingping
+extends: humanoid
+size: 96
+camera: {pitch: 26, scale: 0.035, center: [0, 1.06, 0]}
+remove: [use.sword, parts.smear]
+materials:
+  cloth: {ramp: ivory}
+  hair: {ramp: cloth}
+  tie: {ramp: blood}
+  silk: {ramp: jade}
+  trim: {ramp: gold}
+use:
+  - {kit: sword, as: sword, at: wrist_R, with: {length: 0.73, width: 0.052, tilt: 0.81}}
+  - {kit: ponytail, with: {height: 0.86, length: 2, volume: 1.18}}
+  - {kit: bun, with: {height: 0.93, size: 0.82}}
+parts:
+  belt: {material: silk}
+  leg_L: {material: silk}
+  coat:
+    prims:
+      - cone: {a: [0, 0.06, -0.01], b: [0, -0.57, -0.14], r: [0.2, 0.325]}
+  sleeve_L:
+    material: cloth
+    prims:
+      - cone: {a: "@elbow_L", b: "@wrist_L", r: [0.09, 0.143]}
+  sash:
+    material: tie
+    space: pelvis
+    prims:
+      - cone: {a: [0.14, 0.12, 0.12], b: [0.26, -0.46, 0.17], r: [0.034, 0.02]}
+brief:
+  head: black topknot with long ponytail tied by a red ribbon, pale angular face
+  summary: ink swordsman in long ivory robes with a jade belt and a scarlet streamer
+ramps:
+  ivory: ["#211e26","#62544a","#988476","#c9b79b","#efe2c7","#fffaeb"]
+  jade: ["#071922","#103439","#155157","#1e7974","#32ae97"]

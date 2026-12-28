@@ -4,6 +4,17 @@
 
 ## 像素场景默认路线
 
+从 `examples/pixel-scene` 运行[接入示例](../examples/pixel-scene/tools.md)。四条制作路线可独立更新。
+
+| 来源 | 交给 GameBox 的数据 | 验收重点 |
+| --- | --- | --- |
+| 主角原生 2D 像素图 | 八列对齐图集、脚底锚点、原始动作 | 保留色板和轮廓，补画遮挡面，移除底图上的可换装备 |
+| [SpriteKiln](https://github.com/LucasJRamos/spritekiln) NPC | YAML → PNG 和 JSON → `assemble.py --npc` | Pillow 逐格重排，保留毫秒时长、辅助贴图和各方向事件挂点，检查出界与 QA |
+| [Spiffy](https://github.com/JaySpiffy/GameAssetStudio) 装备 | 独立槽位贴图和 Godot 可操作骨架 | 用 `check_gear.gd` 回切两套装备，跨图集需另外对齐挂点 |
+| [PixelFX](https://github.com/patch-gg/pixelfx) | Node.js 生成 PNG 和元数据 → `assemble.py --fx` | 检查锚点、帧率、方向、触发时机与许可，实机命中需碰撞确认 |
+
+查看器每次验证一个角色配置，Spiffy 骨架单独验收。已验证的路线无需生成模型权重，ComfyUI 只验证了透明图最近邻缩放。下文保留独立模型的制作方法。
+
 [像素场景工具](../examples/pixel-scene/README.md)使用 Godot 4.4.1。GameBox 将环境的水平透明切片打包成带网格坐标的非空图块，Godot 用最近邻采样逐层绘制。人物由美术提供八列对齐的姿势，独立打包成 2D 像素图集。相机相对角选择列，动作时间选择行。可选用 Node.js 体素工具生成环境切片。图集不携带可编辑骨架，方向按 45° 切换，需检查镜像持物、薄边和遮挡。
 
 ## 单独制作模型

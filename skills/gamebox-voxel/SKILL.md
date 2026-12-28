@@ -5,6 +5,8 @@ description: "Use for GameBox parametric voxel models, the original Jade/Qingpin
 
 # GameBox 体素建模
 
+像素场景先按[角色与特效分工](../../examples/pixel-scene/tools.md)选择原生 2D 主角、SpriteKiln NPC、Spiffy 装备和 PixelFX 特效。本技能主要提供环境切片或用户指定的独立体素模型。
+
 在本技能目录工作。只在首次安装或锁文件变化时安装依赖。使用 Node.js 22+。输出目录必须尚不存在。对外提供成品时，选择用户项目内的新目录并保留原始设计。
 
 ## 直接构建

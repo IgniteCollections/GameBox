@@ -6,6 +6,8 @@
 
 ## 像素场景的核心制作方法
 
+**[主角用原生 2D 像素图，NPC 用 SpriteKiln，装备分层用 Spiffy，特效用 PixelFX](examples/pixel-scene/tools.md)**。主角和 NPC 共用八方向播放规则，装备单独验证换装，特效随动作时间播放。
+
 **[环境用 Sprite Stacking，人物用八方向 2D 像素动画](examples/pixel-scene/README.md)**。建筑、植被和地形由透明 PNG 水平切片堆叠。人物独立使用 2D 图集，转动镜头只切换方向列，动作继续播放。
 
 ![栖霞阁实机合拢和水平拆层对照](examples/pixel-scene/preview.png)
