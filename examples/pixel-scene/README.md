@@ -1,5 +1,7 @@
 # 环境逐层堆叠，人物八向动画 · Pixel scenes
 
+[风格锁定、清单、质检和分流测试 · Scene QA and routing](quality.md)
+
 **[主角原生 2D · SpriteKiln NPC · Spiffy 换装 · PixelFX 特效](tools.md)** · [Tool integration and examples](tools.md)
 
 GameBox 的默认像素场景由两套独立资产组成。环境用水平 PNG 切片构成体积，人物始终用面向镜头的 2D 像素图。转镜头改变人物方向列，动作时间继续推进。用户明确要求全 3D 或其他方案时按指定方案制作。

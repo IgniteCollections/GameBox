@@ -4,6 +4,8 @@
 
 ## Default for pixel scenes
 
+[Scene QA](../examples/pixel-scene/quality.md) takes a scene and an independent style lock. Python and Pillow produce a hashed inventory and pose sheet. Run Godot separately for playback. The workflow adapts ideas from [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) with local checks for GameBox atlases and stack maps. No upstream skill installation is required.
+
 Follow the [integration guide and CLI examples](../examples/pixel-scene/tools.md) from `examples/pixel-scene`. Each branch can be updated independently.
 
 | Source | What GameBox receives | What to check |

@@ -1,0 +1,15 @@
+[
+  ["把青萍剑仙放进能转镜头的栖霞阁", ["stack", "hero"]],
+  ["批量生成八方向守卫", ["npc"]],
+  ["同一个守卫运行时由剑换杖", ["npc", "gear"]],
+  ["给剑仙做冰霜剑气", ["hero", "fx"]],
+  ["给我做一个可旋转的剑仙手办", ["voxel"]],
+  ["主角、居民、换装和特效一起放进庭院验收", ["stack", "hero", "npc", "gear", "fx", "audit"]],
+  ["NPC 换装，不要特效", []],
+  ["做游戏设置菜单", []],
+  ["Audit native hero and guards in a courtyard", ["audit", "hero", "npc", "stack"]],
+  ["Swap weapons on a villager", ["gear", "npc"]],
+  ["Voxel swordsman figurine", ["voxel"]],
+  ["Hero without particles", []],
+  ["Build an asset manifest", ["audit"]]
+]

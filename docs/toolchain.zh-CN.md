@@ -4,6 +4,8 @@
 
 ## 像素场景默认路线
 
+[场景质检](../examples/pixel-scene/quality.md)读取场景和独立风格配置，用 Python 和 Pillow 输出带文件摘要的资产清单及姿势总图。播放另用 Godot 验证。流程借鉴 [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) 的方法，由本仓库针对八向图集和叠层地图实现，无需安装上游技能。
+
 从 `examples/pixel-scene` 运行[接入示例](../examples/pixel-scene/tools.md)。四条制作路线可独立更新。
 
 | 来源 | 交给 GameBox 的数据 | 验收重点 |

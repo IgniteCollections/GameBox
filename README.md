@@ -6,6 +6,8 @@
 
 ## Core pixel scene workflow
 
+[Route a brief, lock the art direction and audit a scene](examples/pixel-scene/quality.md) · Includes a manifest, pose sheet and Qingping validation run.
+
 **[Native 2D heroes · SpriteKiln NPCs · Spiffy equipment · PixelFX effects](examples/pixel-scene/tools.md)**. Keep the hero's original pixels. Render NPCs in eight directions, verify swappable gear in a live rig and time separate effects against each action.
 
 [Stack the scenery and animate the character in eight directions](examples/pixel-scene/README.md). Horizontal PNG slices give buildings, trees and terrain depth. The actor uses a separate 2D pixel sheet. Turning the camera changes the direction column while the action keeps playing.

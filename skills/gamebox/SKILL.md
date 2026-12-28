@@ -1,11 +1,18 @@
 ---
 name: gamebox
-description: "GameBox builds sprite stacking scenery, native 2D pixel heroes, SpriteKiln NPCs, Spiffy equipment and PixelFX effects. 像素场景、八方向动画、分层换装、特效、角色建模和引擎验收。"
+description: "GameBox builds sprite stacking scenery, native 2D pixel heroes, SpriteKiln NPCs, Spiffy equipment and PixelFX effects. Use for style locks, asset manifests and sprite QA. 像素场景、八方向动画、分层换装、特效、角色建模、风格锁定、资产清单和引擎验收。"
 ---
 
 # GameBox
 
 Answer in the user's language. Keep their engine, art direction, platform and requested scope. For selection requests give concrete options. For production deliver and test the requested result.
+
+## Route and verify · 分流与验收
+
+1. Identify the requested deliverables and project engine/version first. For a short positive brief, run `python skills/gamebox/scripts/route.py --brief "…"` from the checkout for candidate recipes. Interpret negation, exclusions, explicit tool choices and ambiguous requests yourself. Use the table below for missing routes. A rotating courtyard calls for stack + hero. A standalone voxel figurine calls for gamebox-voxel. Combine branches for mixed requests.
+2. For pixel scene production follow [quality.md](../../examples/pixel-scene/quality.md). Before scaling up, set a project-specific style lock and compare representative assets at play size. Keep separate actor profiles with a shared camera and world scale. Preserve source, license and edits per role.
+3. Run `audit.py` against each scene and its lock. Stop on errors. Review warnings on poses.png, run the Godot checks and inspect captures. Deliver manifest.json and record visual, runtime and untested cases separately. Never infer licensing or visual approval from technical success.
+4. When routing changes, run `python skills/gamebox/scripts/route.py --eval` and review the prompts in `routes.json` against the skill instructions independently. The CLI tests deterministic hints only.
 
 ## Core pixel scene workflow · 核心像素场景制作方法
 
