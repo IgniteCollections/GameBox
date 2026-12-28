@@ -1,0 +1,6 @@
+{
+  "S": 25, "H": 25, "group_size": 3,
+  "objects": [
+    {"folder":"../../skills/gamebox-voxel/local/SceneLamp/layers", "origin":[-104,0,-104]}
+  ]
+}

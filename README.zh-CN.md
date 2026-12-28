@@ -4,6 +4,14 @@
 
 **GameBox 记录一个游戏模型从设计到成品的制作过程。** 从一句角色设定或一张参考图出发，逐步确定外形、拆件建模、绑定骨骼、制作动作，最后把资产导入目标引擎，检查能否在实际镜头下使用。现有工具主要支持像素角色、叠层体素模型和带动画的 GLB。
 
+## 像素场景的核心制作方法
+
+**[环境用 Sprite Stacking，人物用八方向 2D 像素动画](examples/pixel-scene/README.md)**。建筑、植被和地形由透明 PNG 水平切片堆叠。人物独立使用 2D 图集，转动镜头只切换方向列，动作继续播放。
+
+![栖霞阁实机合拢和水平拆层对照](examples/pixel-scene/preview.png)
+
+## 单独制作角色模型
+
 ![水墨剑仙的正面、侧面、背面、俯视与水平切片分解](examples/character-pipeline/swordsman-views.png)
 
 [水墨剑仙](examples/character-pipeline/three-forms.md)是手工精修案例。对照各个角度，检查握剑的位置、发束的厚度和衣摆的轮廓。最后一格展示水平切片如何组成模型。下方命令用一个更简单的机器人演示可复现的步骤。

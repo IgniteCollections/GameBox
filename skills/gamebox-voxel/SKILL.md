@@ -22,7 +22,8 @@ godot --path local/Jade/stack
 - 复刻早期剑仙选 `jade`。含 11 个刚性部件和 stand、run、slash、spell 四段原动作。动作来自 GameBox 原始资产，已单独存为 assets/motion.json。脚本不依赖旧项目或原 GLB。
 - 新资产从 [灯笼示例](assets/lantern.json) 复制 JSON。CLI 的第一个参数接受 JSON 路径。按参考图识别轮廓和活动关节，推测面须说明，不会自动读取图片重建角色。新配置使用自己的部件、颜色和动作。剑仙的刺绣和头发着色保留在 scripts/jade.mjs。
 - [命令行与 MCP 配置](USAGE.md) 记录本地连接和验收步骤。已连接 MCP 时可先读 voxel_example，再用 voxel_build。MCP 只收结构化数据，输出到配置根目录下的全新子目录。
-- 用户说 Sprite Stacking、逐层 PNG 或赛车式叠层时，打开返回的 stack 工程，按[叠层验收流程](USAGE.md#sprite-stacking)检查。交付 layers、atlas 和完整 stack，保留单独的 GLB。新设计使用通用查看器，只有 jade 使用庭院。不要把网格转台当成叠层预览。
+- 制作像素场景时，优先按[核心流程](../../examples/pixel-scene/README.md)将环境物件的 layers/ 接入场景，人物单独制作八方向 2D 像素图集。不要把 jade 的体素人物当成默认场景角色。
+- 单独制作体素模型时，打开返回的 stack 工程，按[叠层验收流程](USAGE.md#sprite-stacking)检查。交付 layers、atlas 和完整 stack，保留单独的 GLB。新设计使用通用查看器，只有 jade 使用庭院。不要把网格转台当成叠层预览。
 
 ## 设计约定
 

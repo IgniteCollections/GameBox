@@ -1,0 +1,85 @@
+{
+  "world": "world.json",
+  "actor": {
+    "image": "eight.png",
+    "cell": [128, 80],
+    "pivot": [
+      64,
+      72
+    ],
+    "pixel_size": 0.029,
+    "position": [
+      -1.32,
+      0.08,
+      3.8
+    ],
+    "heading": 20,
+    "clips": [
+      {
+        "name": "idle",
+        "frames": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "duration": 1.6,
+        "loop": true
+      },
+      {
+        "name": "run",
+        "frames": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "duration": 0.38,
+        "loop": true
+      },
+      {
+        "name": "cut",
+        "frames": [
+          8,
+          8,
+          9,
+          17,
+          11,
+          11,
+          16,
+          0
+        ],
+        "duration": 0.58,
+        "loop": false
+      },
+      {
+        "name": "seals",
+        "frames": [
+          23,
+          23,
+          24,
+          24,
+          14,
+          14,
+          14,
+          14,
+          14,
+          0
+        ],
+        "duration": 1.54,
+        "loop": false
+      }
+    ]
+  },
+  "camera": {
+    "focus": [
+      1.47,
+      1.45,
+      0
+    ],
+    "size": 17.2,
+    "yaw": -25,
+    "pitch": 31
+  },
+  "background": "407a79"
+}

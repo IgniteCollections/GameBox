@@ -2,6 +2,12 @@
 
 [Home](../README.md) · [简体中文](toolchain.zh-CN.md) · [Asset handoff](model-handoff.md)
 
+## Default for pixel scenes
+
+The [pixel scene kit](../examples/pixel-scene/README.md) runs in Godot 4.4.1. GameBox packs aligned scenery PNG layers into sparse tiles with grid coordinates. Godot draws horizontal quads with nearest sampling. The artist supplies eight aligned strips of character poses. A separate packer joins them into a sprite sheet. Camera yaw selects the column while clip time selects the row. Optional Node.js voxel recipes supply scenery layers. The sprite sheet preserves neither a rig nor continuous viewing angles. Check mirrored equipment, thin edges and occlusion.
+
+## Standalone models
+
 For the original Qingping swordsman, use the [GameBox voxel Skill and MCP](../skills/gamebox-voxel/SKILL.md). Node.js samples profiles and tubes, pngjs stores layers and colors, glTF Transform writes the animated GLB and gltf-validator checks it. The Blockbench export is a static part editor. Godot adds the ink outlines and sword trail to the Jade preset. Custom designs supply their own hierarchy and clips.
 
 [Sprite stacking](../skills/gamebox-voxel/USAGE.md#sprite-stacking) uses the same voxel data. Godot samples the color atlas and lossless part IDs, then attaches horizontal sprites to animated GLB nodes. Keep the complete stack project for this effect. The GLB alone displays the surface mesh.

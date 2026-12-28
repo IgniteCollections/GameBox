@@ -6,6 +6,7 @@
 
 | 起点 | 最短路径 | 最终产物 |
 | --- | --- | --- |
+| 像素叠层环境中的可转向人物 | [八方向图集、脚底锚点与相机联动](../examples/pixel-scene/README.md) | 同一动作时间轴的八向 2D 精灵 |
 | 从角色设定画多档像素设计图 | [姿势稿、去底、锚点与三套色板](../examples/character-pipeline/three-forms.md#从设计稿到像素关键帧) | 同一站姿的 32、64、128 像素对照 |
 | 一张图片要做三种表现 | [通用角色流程](../examples/character-pipeline/README.md) · [剑仙实战](../examples/character-pipeline/three-forms.md) | 三档透明图集、HD-2D 舞台、叠层转台和带骨骼的 GLB |
 | 没有美术，想要能跑能打的横版角色 | [下载像素骑士](#成品图集) | 已画好的动作 |

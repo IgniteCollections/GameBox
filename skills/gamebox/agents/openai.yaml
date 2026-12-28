@@ -1,4 +1,4 @@
 interface:
   display_name: "GameBox"
-  short_description: "Take a model from concept to a tested engine import"
-  default_prompt: "Use $gamebox to turn this concept into a rigged character, export a GLB and verify the animation clips in the target engine."
+  short_description: "Build stacked scenery, eight-way sprites and game-ready models"
+  default_prompt: "Use $gamebox to build and verify the requested game assets. For pixel scenes use sprite stacking scenery and eight-direction 2D actors."

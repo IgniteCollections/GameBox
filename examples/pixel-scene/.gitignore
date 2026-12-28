@@ -1,0 +1,6 @@
+viewer/.godot/
+*.uid
+*.import
+viewer/local/
+local-shots/
+local/

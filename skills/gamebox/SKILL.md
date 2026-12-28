@@ -1,11 +1,20 @@
 ---
 name: gamebox
-description: "Use GameBox to turn character concepts and reference images into game-ready models. Plan views, build layered voxels, rig, animate, export sprites or GLB, and verify asset handoff in an engine. 适用于角色设计、多视图拆件、像素叠层建模、绑定、动画与引擎验收。"
+description: "Use GameBox for game-ready assets, sprite stacking environments, eight-direction 2D pixel animation, rigged models and engine checks. 像素场景默认环境逐层堆叠、人物八方向 2D 动画。支持多视图拆件、绑定和引擎验收。"
 ---
 
 # GameBox
 
 Answer in the user's language. Keep their engine, art direction, platform and requested scope. For selection requests give concrete options. For production deliver and test the requested result.
+
+## Core pixel scene workflow · 核心像素场景制作方法
+
+For pixel scenes, miniature worlds and orbiting pixel cameras, default to **Sprite Stacking for scenery and independent eight-direction 2D pixel animation for actors**. Follow `examples/pixel-scene/README.md`. Respect explicit alternatives. The standalone character and GLB recipes below apply to separate asset requests.
+
+1. Build terrain, architecture, bridges and vegetation as transparent horizontal PNG slices per object. Keep a shared X/Z origin, signed heights, scale and empty gaps. Pack and render real layers. Verify with an exploded view. A pixel filter over an intact mesh cannot demonstrate stacking.
+2. Reuse supplied pixel art first. Draw missing poses in the same palette and proportions. Keep the character independent of the environment mesh. Every action uses the same eight columns in screen order **正面、右前、右侧、右后、背面、左后、左侧、左前** (front through right to back, then through left). Preserve foot pivots and equipment handedness. Disclose inferred or mirrored poses.
+3. Animate one timeline per clip. Use actor heading minus camera yaw to select the nearest 45° column. Change only the column when turning. Keep pose, event timing and world position. Keep the sprite facing the camera with depth testing and nearest sampling.
+4. Run the viewer check and capture. Test 22.5° boundaries and wraparound, compare all eight views of the same pose, then orbit during movement and attacks. Check ground contact, occlusion and single-shot endings. Deliver the slices or packed tiles with origins, sprite atlas, clip metadata, editable sources and previews. Report untested cases.
 
 ## Define the asset
 
@@ -20,7 +29,8 @@ Paths below start at the GameBox repository root. Use an existing checkout when 
 | Request | Recipe |
 | --- | --- |
 | Model brief and handoff | docs/model-handoff.md |
-| Sprite stacking, individual PNG layers, Godot slice viewer, Qingping swordsman, profile/tube designs or local voxel MCP | skills/gamebox-voxel/SKILL.md |
+| Pixel scenes, sprite stacking environments, eight-way 2D actors | examples/pixel-scene/README.md |
+| Standalone voxel assets, individual PNG layers, original volumetric Qingping swordsman or local voxel MCP | skills/gamebox-voxel/SKILL.md |
 | Open-source dependencies, file flow, optional rigging and validation | docs/toolchain.md or docs/toolchain.zh-CN.md |
 | Sprite sheets, cutouts, rigging | docs/2d-characters.md |
 | Pixel design, pose sheets, per-tier palettes and timed FX | examples/character-pipeline/three-forms.md and examples/character-pipeline/effects.example.json |
@@ -37,7 +47,7 @@ For pixel design, test the smallest silhouette and widest pose first. Keep the s
 
 Prefer a compatible local asset or a finished pack with an author download, preview, format and compatible terms. Check PixelFx for pixel slashes or impacts. Record the author, license, edits and actual import or playback status. Trigger a slash on swing and an impact on confirmed contact. If no pack fits, identify the missing feature before customizing. Keep private inputs and generated builds local unless distribution is requested.
 
-## Build a character
+## Build a standalone character
 
 Isolate the subject. Identify silhouette, feet, moving parts and occlusions. Choose biped, quadruped, winged or custom from the pose. Use a new folder per character. For a smoke test run these commands from examples/character-pipeline with Node 22, FFmpeg and graphical Godot 4.4.1 available.
 

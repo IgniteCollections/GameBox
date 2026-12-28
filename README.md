@@ -4,6 +4,14 @@
 
 **GameBox takes a character from a design brief or reference image to a model you can import, animate and test in a game engine.** The current tools focus on pixel art, layered voxel models and rigged GLB exports. The guides cover the decisions that still need an artist’s eye.
 
+## Core pixel scene workflow
+
+[Stack the scenery and animate the character in eight directions](examples/pixel-scene/README.md). Horizontal PNG slices give buildings, trees and terrain depth. The actor uses a separate 2D pixel sheet. Turning the camera changes the direction column while the action keeps playing.
+
+![Qixia scene assembled and separated into horizontal layers](examples/pixel-scene/preview.png)
+
+## Standalone character models
+
 ![Ink swordsman from the front, sides, back and above, with an exploded layer view](examples/character-pipeline/swordsman-views.png)
 
 [The ink swordsman](examples/character-pipeline/three-forms.md) is a hand-refined example. Compare the sword grip, hair and robe from different angles. The final panel separates the horizontal slices. The command below builds a simpler robot to demonstrate the repeatable steps.
