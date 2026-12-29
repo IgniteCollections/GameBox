@@ -6,6 +6,8 @@
 
 ## 像素场景的核心制作方法
 
+[像素角色修复与同场景联调](examples/pixel-scene/ensemble.md) · 在 Godot 中复查脚底、持物手、装备回切和特效时序。
+
 [从需求分流、风格锁定到资产清单与自动质检](examples/pixel-scene/quality.md) · 附青萍剑仙与栖霞阁实测记录。
 
 **[主角用原生 2D 像素图，NPC 用 SpriteKiln，装备分层用 Spiffy，特效用 PixelFX](examples/pixel-scene/tools.md)**。主角和 NPC 共用八方向播放规则，装备单独验证换装，特效随动作时间播放。

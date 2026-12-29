@@ -4,6 +4,8 @@
 
 ## Default for pixel scenes
 
+[Shared scene rehearsal](../examples/pixel-scene/ensemble.md) loads multiple actors into one Godot stack world. Keep per-actor timing, aligned slot layers and grip metadata. Validate equipment changes and independent one-shots, then inspect captures. The bundled pair reuses one atlas. Supply project assets for full integration.
+
 [Scene QA](../examples/pixel-scene/quality.md) takes a scene and an independent style lock. Python and Pillow produce a hashed inventory and pose sheet. Run Godot separately for playback. The workflow adapts ideas from [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) with local checks for GameBox atlases and stack maps. No upstream skill installation is required.
 
 Follow the [integration guide and CLI examples](../examples/pixel-scene/tools.md) from `examples/pixel-scene`. Each branch can be updated independently.

@@ -7,6 +7,7 @@ from pathlib import Path
 PIXEL = "examples/pixel-scene/"
 TOOLS = PIXEL + "tools.md"
 ROUTES = {
+    "ensemble": (r"联调|同场景|同屏|一起放进|触边|裁切|换手|脚底|双武器|特效中断|shared scene|same scene|foot drift|clipped sprite|hand swap", PIXEL + "ensemble.md"),
     "stack": (r"庭院|阁楼|栖霞阁|场景|建筑|sprite stacking|courtyard|pavilion", PIXEL + "README.md"),
     "hero": (r"主角|剑仙|玩家角色|hero|swordsman", TOOLS),
     "npc": (r"守卫|居民|村民|路人|npc|spritekiln|guard|villager", TOOLS),

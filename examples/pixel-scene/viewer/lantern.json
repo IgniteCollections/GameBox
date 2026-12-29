@@ -1,7 +1,7 @@
 {
   "world": "local/lantern/world.json",
   "actor": {
-    "image":"sample/eight.png", "cell":[128,80], "pivot":[64,72],
+    "image":"sample/eight.png", "cell":[128,112], "pivot":[64,96],
     "pixel_size":0.029, "position":[1.1,0,0], "heading":0,
     "clips":[{"name":"run","frames":[4,5,6,7],"duration":0.38,"loop":true}]
   },

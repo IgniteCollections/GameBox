@@ -2,7 +2,7 @@
 
 [场景制作](README.md) · [工具分工](tools.md) · [GameBox Skill](../../skills/gamebox/SKILL.md)
 
-**English.** Route a brief from the repository root. Compare a small sample at gameplay size before producing a batch. Copy the example lock per actor, keeping the shared world and camera. Run the audit from this directory with Python 3.10+ and Pillow 10+. Review the pose sheet, then check playback and capture with Godot 4.4.1. Technical success leaves art and runtime review pending. The sample has 18 top-edge warnings.
+**English.** Route a brief from the repository root. Compare a small sample at gameplay size before producing a batch. Copy the example lock per actor, keeping the shared world and camera. Run the audit from this directory with Python 3.10+ and Pillow 10+. Review the pose sheet, then check playback and capture with Godot 4.4.1. Technical success leaves art and runtime review pending. Repacking the original poses cleared all 18 top-edge warnings.
 
 ## 1. 先按交付物分流
 
@@ -51,6 +51,8 @@ godot --path viewer -- capture res://sample/scene.json cut 0.18
 
 ## 4. 青萍剑仙与栖霞阁实测
 
+单人通过后按[修复与同场景联调](ensemble.md)检查装备回切、人物遮挡与独立特效时钟。
+
 ![合拢、拆层与挥剑 0.18 秒的八向实机截图](qixia-review.png)
 
 Godot 4.4.1 Mono，Windows，OpenGL Compatibility。上排为完整场景与拆层，下两排依次为正面、右前、右侧、右后、背面、左后、左侧、左前。截图拼版裁出近景中心区域。
@@ -58,8 +60,8 @@ Godot 4.4.1 Mono，Windows，OpenGL Compatibility。上排为完整场景与拆�
 | 检查 | 结果 |
 | --- | --- |
 | 仓库样例 | 16 个文件，13 件叠层物件。待机、跑步、挥剑、施法共引用 14 行 × 8 方向。方向切换、循环和收势通过。另测全图集 25 行 × 8 方向打包还原一致 |
-| 画面复查 | 第 8、9、24 行除正左右侧外均碰到上沿，共 18 格。挥剑和施法需回看原始留白，无法由现有图集断定有无缺失。保留原图，镜像换手仍是已知限制 |
+| 画面复查 | 从原始大格重取第 8、9、24 行姿势，画布加高到 112，脚底下移 24 像素，18 个触边警告清零。播放帧的武器按右手挂点和方向遮挡合成，身体仍有镜像推测 |
 | 本地扩展样例 | 主角 4 动作、3 个特效和 NPC 3 动作、1 个特效分别通过查看器检查。独立 Spiffy 武器槽 A → B → A 通过。扩展资产未随样例发布 |
-| 未覆盖 | 主角、NPC、动态换装同场联调，实际命中时序和目标设备性能 |
+| 未覆盖 | 实际碰撞命中和目标设备性能。仓库基础查看器只播放单人，另做的栖霞阁双人演示已验证 360 帧、钢剑 → 冰杖 → 钢剑及四组特效 |
 
 方法参考 [create-game-assets](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/create-game-assets) 和 [触发评估](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/evals)。这里使用 GameBox 自有场景格式和本地检查脚本。

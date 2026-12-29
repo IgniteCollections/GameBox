@@ -1,6 +1,6 @@
 ---
 name: gamebox
-description: "GameBox builds sprite stacking scenery, native 2D pixel heroes, SpriteKiln NPCs, Spiffy equipment and PixelFX effects. Use for style locks, asset manifests and sprite QA. 像素场景、八方向动画、分层换装、特效、角色建模、风格锁定、资产清单和引擎验收。"
+description: "GameBox builds sprite stacking scenery, native 2D pixel heroes, SpriteKiln NPCs, Spiffy equipment and PixelFX effects. Use for style locks, asset manifests, sprite fixes and shared scene tests. 像素场景、八方向动画、分层换装、特效、角色建模、风格锁定、资产清单、脚底校准、同场景联调和引擎验收。"
 ---
 
 # GameBox
@@ -36,6 +36,14 @@ Inspect a close-up of each branch in the same stacked environment. Record repeat
 3. Animate one timeline per clip. Use actor heading minus camera yaw to select the nearest 45° column. Change only the column when turning. Keep pose, event timing and world position. Keep the sprite facing the camera with depth testing and nearest sampling.
 4. Run the viewer check and capture. Test 22.5° boundaries and wraparound, compare all eight views of the same pose, then orbit during movement and attacks. Check ground contact, occlusion and single-shot endings. Deliver the slices or packed tiles with origins, sprite atlas, clip metadata, editable sources and previews. Report untested cases.
 
+### Repair and rehearse · 修复与同场景联调
+
+For edge clipping, drifting feet, hand swaps, interrupted FX or multiple actors together, use [ensemble.md](../../examples/pixel-scene/ensemble.md).
+
+- Recover clipped poses from uncropped art. Measure contact on grounded frames. Apply one offset per direction across all maps and adjust relative sockets for the pivot delta. Recheck every actor against its own lock.
+- Keep equipment off the base. Preserve anatomical handedness and bake hand/body occlusion into each aligned slot layer. Verify A → B → A in the shared scene after checking the independent rig.
+- Run `viewer/ensemble.gd` with the project's plan. Use one world and camera, independent action clocks and complete one-shot lifetimes. Inspect actual captures for grip, contact, foreground and FX occlusion. Record expected and observed actors, slots, transitions, effect triggers and shots. The bundled pair tests two instances only. Never treat that as verification of project NPCs, gear, effects or collision.
+
 ## Define the asset
 
 Start from the intended camera, silhouette, scale, facing, required clips, attachments, target engine and known runtime budget. Use the user's constraints. Mark missing dimensions or budgets as assumptions or pending checks. For a text brief, establish a silhouette and color design before modeling. For a reference, separate observed details from inferred depth and hidden surfaces.
@@ -51,6 +59,7 @@ Paths below start at the GameBox repository root. Use an existing checkout when 
 | Model brief and handoff | docs/model-handoff.md |
 | Pixel scenes, sprite stacking environments, eight-way 2D actors | examples/pixel-scene/README.md |
 | Native hero, SpriteKiln NPC, Spiffy slots, PixelFX integration | examples/pixel-scene/tools.md |
+| Sprite repair, multi-actor rehearsal and shared scene checks | examples/pixel-scene/ensemble.md |
 | Standalone voxel assets, individual PNG layers, original volumetric Qingping swordsman or local voxel MCP | skills/gamebox-voxel/SKILL.md |
 | Open-source dependencies, file flow, optional rigging and validation | docs/toolchain.md or docs/toolchain.zh-CN.md |
 | Sprite sheets, cutouts, rigging | docs/2d-characters.md |

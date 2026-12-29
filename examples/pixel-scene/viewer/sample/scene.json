@@ -2,10 +2,10 @@
   "world": "world.json",
   "actor": {
     "image": "eight.png",
-    "cell": [128, 80],
+    "cell": [128, 112],
     "pivot": [
       64,
-      72
+      96
     ],
     "pixel_size": 0.029,
     "position": [

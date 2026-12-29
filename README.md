@@ -6,6 +6,8 @@
 
 ## Core pixel scene workflow
 
+[Repair sprites and test multiple actors together](examples/pixel-scene/ensemble.md) · Check grip, foot placement, equipment swaps and effect timing in Godot.
+
 [Route a brief, lock the art direction and audit a scene](examples/pixel-scene/quality.md) · Includes a manifest, pose sheet and Qingping validation run.
 
 **[Native 2D heroes · SpriteKiln NPCs · Spiffy equipment · PixelFX effects](examples/pixel-scene/tools.md)**. Keep the hero's original pixels. Render NPCs in eight directions, verify swappable gear in a live rig and time separate effects against each action.

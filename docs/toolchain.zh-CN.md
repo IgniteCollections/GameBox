@@ -4,6 +4,8 @@
 
 ## 像素场景默认路线
 
+[同场景联调](../examples/pixel-scene/ensemble.md)让多个演员共用一个 Godot 叠层世界。保留各自动作时间轴、对齐的装备层和挂点，验证回切和独立播放的单次特效，再看截图。自带双人样例复用一张图集，完整联调用项目自己的资产。
+
 [场景质检](../examples/pixel-scene/quality.md)读取场景和独立风格配置，用 Python 和 Pillow 输出带文件摘要的资产清单及姿势总图。播放另用 Godot 验证。流程借鉴 [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) 的方法，由本仓库针对八向图集和叠层地图实现，无需安装上游技能。
 
 从 `examples/pixel-scene` 运行[接入示例](../examples/pixel-scene/tools.md)。四条制作路线可独立更新。

@@ -2,6 +2,8 @@
 
 [风格锁定、清单、质检和分流测试 · Scene QA and routing](quality.md)
 
+[裁切、脚底与持物修复 · 双人同场联调 · Shared scene tests](ensemble.md)
+
 **[主角原生 2D · SpriteKiln NPC · Spiffy 换装 · PixelFX 特效](tools.md)** · [Tool integration and examples](tools.md)
 
 GameBox 的默认像素场景由两套独立资产组成。环境用水平 PNG 切片构成体积，人物始终用面向镜头的 2D 像素图。转镜头改变人物方向列，动作时间继续推进。用户明确要求全 3D 或其他方案时按指定方案制作。
@@ -50,10 +52,10 @@ godot --headless --script pack.gd -- local/source/recipe.json viewer/local/rebui
 | 方向 | 正面 | 右前 | 右侧 | 右后 | 背面 | 左后 | 左侧 | 左前 |
 | PNG 文件名（不含扩展名） | front | front_right | right | back_right | back | back_left | left | front_left |
 
-每张竖条按相同行号排列姿势，保留脚底锚点和武器留白。已有八列图集可直接用。下例将八张竖条拼成图集，80 是单帧高度，输出父目录须已存在。
+每张竖条按相同行号排列姿势，保留脚底锚点和武器留白。已有八列图集可直接用。下例将八张竖条拼成图集，112 是单帧高度，输出父目录须已存在。
 
 ```sh
-godot --headless --script actor.gd -- local/strips 80 viewer/local/eight.png
+godot --headless --script actor.gd -- local/strips 112 viewer/local/eight.png
 ```
 
 复制 [scene.json](viewer/sample/scene.json) 为 `viewer/local/my.json`，将 world 改为 `rebuilt/world.json`、actor.image 改为 `eight.png`。资源相对各自的 JSON 定位。编辑 cell（单格宽高）、pivot（左上角起算的脚底像素）、pixel_size（每像素世界长度）、position（脚底世界坐标）、heading（度）、camera 和 clips。frames 为从 0 起的姿势行号，可重复延长停留，duration 为整段秒数，loop 控制循环。换图后重新导入。
@@ -79,4 +81,4 @@ godot --headless --path viewer -- check res://lantern.json
 godot --path viewer -- play res://lantern.json
 ```
 
-**样例来源与边界。** 栖霞阁来自 GameBox 自制庭院的离线切片。青萍剑仙来自原 64 像素侧身图集，其他方向由参考图补画及镜像合成，非侧向复用六个关键姿势，左向会换手。示例只验证待机、奔跑、挥剑和施法的图集播放。没有嵌入第三方特效、角色 GLB 或完整游戏。运行交付保留图集、两个 JSON 和查看器脚本，编辑交付另存切片、八向原画、动作与授权记录。样例没有附加新的素材授权。
+**样例来源与边界。** 栖霞阁来自 GameBox 自制庭院的离线切片。青萍剑仙来自原 64 像素侧身图集，其他方向由参考图补画及镜像合成，非侧向复用六个关键姿势。当前播放帧采用右手挂点，按方向处理武器前后关系，钢剑来自 Spiffy，见[许可](Spiffy-license.txt)。单格 128 × 112，脚底 (64,96)。示例图集已合成钢剑，换装须用无武器底图。示例只验证待机、奔跑、挥剑和施法的图集播放。没有嵌入第三方特效、角色 GLB 或完整游戏。运行交付保留图集、两个 JSON 和查看器脚本，编辑交付另存切片、八向原画、动作与授权记录。样例没有附加新的素材授权。

@@ -2,6 +2,8 @@
 
 [环境与查看器](README.md) · [主技能](../../skills/gamebox/SKILL.md) · [English overview](../../docs/toolchain.md)
 
+单独接入通过后，用[同场景联调脚本](ensemble.md)验证多角色、装备回切与独立特效时钟。Use the shared scene runner after checking each branch.
+
 ![左两格是原生像素主角与回旋斩，右两格是 SpriteKiln 角色与刀光](actors.png)
 
 左两格保留青萍原画，右两格用同一设计验证 NPC 做法。两边都在栖霞阁切换朝向，特效来自 PixelFX。图中没有叠加 Spiffy 装备。

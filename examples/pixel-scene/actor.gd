@@ -27,7 +27,8 @@ func _init():
         var size = Vector2i(original.get_width() / 8, original.get_height())
         for d in 8:
             strips.append(original.get_region(Rect2i(d*size.x,0,size.x,size.y)))
-        var result = merge(strips, 80)
+        var spec = JSON.parse_string(FileAccess.get_file_as_string("viewer/sample/scene.json"))
+        var result = merge(strips, int(spec.actor.cell[1]))
         if result == null or result.get_data() != original.get_data(): return
         print("PASS RGBA round trip: 8 directions x 25 poses")
         quit(0)

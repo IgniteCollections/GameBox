@@ -4,7 +4,7 @@
   "camera": {"focus": [1.47, 1.45, 0], "size": 17.2, "yaw": -25, "pitch": 31},
   "background": "407a79",
   "world": {"S": 20, "H": 16},
-  "actor": {"cell": [128, 80], "pivot": [64, 72], "pixel_size": 0.029},
+  "actor": {"cell": [128, 112], "pivot": [64, 96], "pixel_size": 0.029},
   "clips": ["idle", "run", "cut", "seals"],
   "palette_accents": ["10151d", "e9dcc6"],
   "grounded_rows": [0],
@@ -12,6 +12,6 @@
   "credits": {
     "scene": {"source": "GameBox Qixia viewer", "license": "No additional asset grant", "edits": "Orthographic preview"},
     "world": {"source": "GameBox Qixia courtyard", "license": "No additional asset grant", "edits": "Horizontal slices packed into tiles"},
-    "actor": {"source": "GameBox Qingping 64px side sprites", "license": "No additional asset grant", "edits": "Inferred and mirrored views, left views swap hands"}
+    "actor": {"source": "GameBox Qingping 64px side sprites + JaySpiffy steel blade", "license": "Spiffy-license.txt for weapon, no additional grant for character", "edits": "Recovered raised poses, inferred views, right-hand weapon sockets on played frames"}
   }
 }
