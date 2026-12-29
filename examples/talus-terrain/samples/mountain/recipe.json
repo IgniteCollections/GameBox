@@ -1,0 +1,15 @@
+{
+  "S": 8,
+  "H": 8,
+  "group_size": 4,
+  "objects": [
+    {
+      "folder": "layers",
+      "origin": [
+        -32,
+        0,
+        -32
+      ]
+    }
+  ]
+}

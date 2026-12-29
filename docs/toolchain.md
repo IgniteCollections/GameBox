@@ -21,6 +21,10 @@ The viewer tests one actor configuration at a time. The Spiffy rig is checked se
 
 The [pixel scene kit](../examples/pixel-scene/README.md) runs in Godot 4.4.1. GameBox packs aligned scenery PNG layers into sparse tiles with grid coordinates. Godot draws horizontal quads with nearest sampling. The artist supplies eight aligned strips of character poses. A separate packer joins them into a sprite sheet. Camera yaw selects the column while clip time selects the row. Optional Node.js voxel recipes supply scenery layers. The sprite sheet preserves neither a rig nor continuous viewing angles. Check mirrored equipment, thin edges and occlusion.
 
+## Talus-3 terrain
+
+Use [the Talus-3 workflow](../examples/talus-terrain/README.md) to sample the official checkpoint with a local upstream environment, or import an existing 64 × 64 NumPy heightfield offline with Python 3.11+. Mountain, wetland and volcano samples include the real rasters and ready-to-pack horizontal RGBA slices. The importer produces a GameBox recipe and the matching placement heights. Percentile clipping and layer quantization discard absolute model elevation. Run the existing scenery packer for the Godot world and atlas.
+
 ## Standalone models
 
 For the original Qingping swordsman, use the [GameBox voxel Skill and MCP](../skills/gamebox-voxel/SKILL.md). Node.js samples profiles and tubes, pngjs stores layers and colors, glTF Transform writes the animated GLB and gltf-validator checks it. The Blockbench export is a static part editor. Godot adds the ink outlines and sword trail to the Jade preset. Custom designs supply their own hierarchy and clips.

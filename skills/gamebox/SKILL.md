@@ -1,6 +1,6 @@
 ---
 name: gamebox
-description: "GameBox builds sprite stacking scenery, native 2D pixel heroes, SpriteKiln NPCs, Spiffy equipment and PixelFX effects. Use for style locks, asset manifests, sprite fixes and shared scene tests. 像素场景、八方向动画、分层换装、特效、角色建模、风格锁定、资产清单、脚底校准、同场景联调和引擎验收。"
+description: "GameBox builds Talus-3 heightfields into sprite stacking terrain and makes scenery, native 2D pixel heroes, SpriteKiln NPCs, Spiffy equipment and PixelFX effects. Use for style locks, asset manifests, sprite fixes and shared scene tests. 像素场景、八方向动画、分层换装、特效、角色建模、风格锁定、资产清单、脚底校准、同场景联调和引擎验收。"
 ---
 
 # GameBox
@@ -57,6 +57,7 @@ Paths below start at the GameBox repository root. Use an existing checkout when 
 | Request | Recipe |
 | --- | --- |
 | Model brief and handoff | docs/model-handoff.md |
+| Talus-3 sampling, offline heightfield import and terrain slices · Talus3 地形高度图 | examples/talus-terrain/README.md |
 | Pixel scenes, sprite stacking environments, eight-way 2D actors | examples/pixel-scene/README.md |
 | Native hero, SpriteKiln NPC, Spiffy slots, PixelFX integration | examples/pixel-scene/tools.md |
 | Sprite repair, multi-actor rehearsal and shared scene checks | examples/pixel-scene/ensemble.md |

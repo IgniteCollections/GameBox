@@ -15,5 +15,10 @@
   ["Swap weapons on a villager", ["gear", "npc"]],
   ["Voxel swordsman figurine", ["voxel"]],
   ["Hero without particles", []],
-  ["Build an asset manifest", ["audit"]]
+  ["Build an asset manifest", ["audit"]],
+  ["用 Talus3 高度图制作山地切片", ["talus"]],
+  ["离线导入地形高度图到庭院场景", ["talus", "stack"]],
+  ["Sample a Talus-3 heightfield", ["talus"]],
+  ["Pack heightmap into sprite stacking scenery", ["talus", "stack"]],
+  ["Terrain concept without Talus", []]
 ]

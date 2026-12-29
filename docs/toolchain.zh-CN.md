@@ -21,6 +21,10 @@
 
 [像素场景工具](../examples/pixel-scene/README.md)使用 Godot 4.4.1。GameBox 将环境的水平透明切片打包成带网格坐标的非空图块，Godot 用最近邻采样逐层绘制。人物由美术提供八列对齐的姿势，独立打包成 2D 像素图集。相机相对角选择列，动作时间选择行。可选用 Node.js 体素工具生成环境切片。图集不携带可编辑骨架，方向按 45° 切换，需检查镜像持物、薄边和遮挡。
 
+## Talus-3 地形
+
+用 [Talus-3 流程](../examples/talus-terrain/README.md)在本地上游环境调用官方权重采样，或用 Python 3.11+ 离线导入 64 × 64 NumPy 高度图。山地、湿地和火山各附真实栅格及可打包的水平 RGBA 切片。导入生成 GameBox 配方和与切片一致的放置高度。分位裁剪与层量化会丢失模型绝对高程。使用现有环境打包器生成 Godot 世界与图集。
+
 ## 单独制作模型
 
 复现最早的青萍剑仙可用 [GameBox 体素 Skill 和 MCP](../skills/gamebox-voxel/SKILL.md)。Node.js 采样截面与变径曲线，pngjs 保存分层图和贴图，glTF Transform 写入带动作的 GLB，gltf-validator 检查格式。Blockbench 工程用于静态拆件编辑。剑仙预设由 Godot 追加水墨描边和剑光。自定义模型可独立指定层级和动作。
